@@ -204,7 +204,7 @@ StatusBar > .QWidget > QPushButton[styleSheet^="text-align"] {
 StatusBar > .QWidget > QPushButton:hover:enabled { background: #414143; color: #ffffff; }
 StatusBar > .QWidget > QPushButton:pressed:enabled { background: #505053; color: #ffffff; }
 
-QTreeView, QTableView, QListView { background:#201e1f; alternate-background-color:#2d2b2c; selection-background-color:#0058cc; selection-color:white; color:#e7e6e6; border:none; padding:0 7px; outline:none; }
+QTreeView, QTableView, QListView { background:#201e1f; alternate-background-color:#272628; selection-background-color:#0058cc; selection-color:white; color:#e7e6e6; border:none; padding:0 7px; outline:none; }
 QTreeView::item, QTableView::item { min-height:34px; }
 /* Draw a single highlight across the columns, including both end caps. */
 QTreeView::item:selected, QTableView::item:selected {
@@ -213,6 +213,8 @@ QTreeView::item:selected, QTableView::item:selected {
     border: none;
 }
 
+/* Keep row text neutral. The model still supplies the state to the gauge. */
+TransferListWidget::item:!selected { color:#e7e6e6; }
 QTreeView::item:first:selected, QTableView::item:first:selected { border-top-left-radius:6px; border-bottom-left-radius:6px; }
 QTreeView::item:last:selected, QTableView::item:last:selected { border-top-right-radius:6px; border-bottom-right-radius:6px; }
 QTreeView::item:only-one:selected, QTableView::item:only-one:selected { border-radius: 6px; }
@@ -222,13 +224,14 @@ QHeaderView, QHeaderView::section { background:#292929; color:#bdbdbd; font-size
 QHeaderView::section { padding:6px 4px; border-bottom:1px solid #454545; }
 QSplitter::handle { background:#414141; }
 PropertiesWidget > QPushButton, QPushButton#selectAllButton, QPushButton#selectNoneButton { border:none; background:#414141; border-radius:12px; padding:5px 10px; font-size:12px; }
+PropertiesWidget > QPushButton { background:transparent; color:#cdcdcf; }
 PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover, QPushButton#selectNoneButton:hover { background:#565656; color:white; }
 /* PropTabBar::setCurrentIndex uses setDown(), including after mouse release. */
 PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {
-    background: #0066db;
-    color: white;
+    background: #28476c;
+    color: #cce5ff; font-weight:600;
 }
-PropertiesWidget > QPushButton:pressed:hover { background: #1275e8; }
+PropertiesWidget > QPushButton:pressed:hover { background: #28476c; color:#cce5ff; }
 PropertiesWidget > QPushButton[text="Главное"], PropertiesWidget > QPushButton[text="General"] {margin-left:7px;}
 PropertiesWidget > QPushButton[text="Скорость"], PropertiesWidget > QPushButton[text="Speed"] {margin-right:7px;}
 
@@ -293,16 +296,23 @@ QMenu::right-arrow {
 /* ProgressBarPainter passes values via a style option. Its hidden QProgressBar
    keeps value -1. In a 34 pt row Qt gets 32 pt, leaving 4 pt after margins. */
 QProgressBar[visible="false"][value="-1"] {
-    border: none;
-    background-color: #515154;
+    /* Fusion uses the window brush for its outline. Keep that brush
+       transparent and draw the 4 pt track entirely in the rounded border.
+       Negative padding gives the fill back the full content rectangle. */
+    background: transparent;
+    border: 2px solid #515154;
     border-radius: 2px;
+    padding: -2px;
     margin: 14px 48px 14px 5px;
     text-align: right center;
     color: #e6e6e6;
 }
-QProgressBar[visible="false"][value="-1"]::chunk { background: #409cff; border-radius: 2px; }
-QProgressBar[visible="false"][value="-1"]:selected { background: #4685cc; }
-QProgressBar[visible="false"][value="-1"]::chunk:selected { background: #ffffff; }
+/* Let qBittorrent pass the per-row Highlight to Fusion. */
+QProgressBar[visible="false"][value="-1"]:selected { border-color: #4685cc; }
+/* Stopped progress must remain empty at 0%. Fusion adds a leading
+   pixel even for a zero-length fill on disabled rows. */
+QProgressBar[visible="false"][value="-1"]::chunk:disabled { border-radius:2px; background:#adacad; }
+QProgressBar[visible="false"][value="-1"]::chunk:selected { border-radius:2px; background:#ffffff; }
 
 /* Text fields in the peer model lack the vertical centering flag. */
 PeerListWidget::text {
@@ -481,7 +491,7 @@ QDialog#OptionsDialog QScrollArea { background: #242425; border: 1px solid #4141
 QDialog#OptionsDialog QScrollArea > QWidget > .QWidget { background: #242425; }
 QDialog#OptionsDialog QGroupBox {
     background: #303032; border: 1px solid #414144; border-radius: 10px;
-    margin: 0; padding: 21px 2px 1px 2px;
+    margin: 0; padding: 25px 2px 1px 2px;
     font-size: 13px;
 }
 QDialog#OptionsDialog QGroupBox::title {
@@ -489,11 +499,11 @@ QDialog#OptionsDialog QGroupBox::title {
     subcontrol-position: top left;
     left: 15px; top: 9px;
     background:transparent;
-    color:#f5f5f7; spacing: 7px;
+    color:#f5f5f7; font-weight:600; spacing: 7px;
 }
 QDialog#OptionsDialog QGroupBox QGroupBox {
     background: #37373a; border: none; border-radius: 8px;
-    padding: 20px 0 0 0; margin: 0;
+    padding: 23px 0 0 0; margin: 0;
 }
 QDialog#OptionsDialog QGroupBox QGroupBox::title { left: 12px; top: 8px; }
 QDialog#OptionsDialog QGroupBox QGroupBox QGroupBox { background:#3d3d40; }
@@ -582,7 +592,7 @@ PeerListWidget QHeaderView::section, TrackerListWidget QHeaderView::section { pa
 TrackerListWidget { qproperty-indentation: 14; }
 QPushButton#trackerUpButton, QPushButton#trackerDownButton {
     min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px;
-    background:#464649; border:none; border-radius: 7px; padding: 0;
+    background:#39393e; border:none; border-radius: 7px; padding: 0;
 }
 QPushButton#trackerUpButton:hover:enabled, QPushButton#trackerDownButton:hover:enabled { background:#565659; }
 QPushButton#trackerUpButton:pressed, QPushButton#trackerDownButton:pressed { background:#0066db; }
@@ -917,7 +927,7 @@ QDialog QDialogButtonBox > QPushButton:default:enabled {
     background:#0066db; border-color:#1675da; color:#fff;
 }
 QDialog QDialogButtonBox > QPushButton:default:focus:enabled {border-color:#409cff;}
-QDialog QDialogButtonBox > QPushButton:default:hover:enabled {background:#1479f0;}
+QDialog QDialogButtonBox > QPushButton:default:hover:enabled {background:#005ec9;}
 QDialog QDialogButtonBox > QPushButton:default:pressed:enabled {background:#0053b4;}
 QDialog QDialogButtonBox > QPushButton:disabled {
     background:#3a3a3d; border-color:#49494c; color:#99999f;
@@ -1009,7 +1019,7 @@ TransferListFiltersWidgetItem > QTreeView::item:hover:!selected { background: #3
 TransferListFiltersWidgetItem > QListView::item:selected,
 TransferListFiltersWidgetItem > QTreeView::item:selected,
 TransferListFiltersWidgetItem > QTreeView::item:only-one:selected {
-    color: white; background: #464649; border-radius: 7px;
+    color: white; background: #39393e; border-radius: 7px;
 }
 TransferListFiltersWidgetItem > QListView::item:selected:focus,
 TransferListFiltersWidgetItem > QTreeView::item:selected:focus {
@@ -1017,7 +1027,7 @@ TransferListFiltersWidgetItem > QTreeView::item:selected:focus {
 }
 /* QTreeView paints the disclosure and the first column separately. */
 TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:selected {
-    margin: 1px -7px 1px 7px; background: #464649;
+    margin: 1px -7px 1px 7px; background: #39393e;
 }
 TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:selected:active {
     background: #345372;
@@ -1055,7 +1065,7 @@ QWidget#centralWidget > QTabWidget > QTabBar::tab {
     font-size:12px; font-weight:500;
 }
 QWidget#centralWidget > QTabWidget > QTabBar::tab:hover:!selected {background:#565656;}
-QWidget#centralWidget > QTabWidget > QTabBar::tab:selected {background:#0066db; color:white;}
+QWidget#centralWidget > QTabWidget > QTabBar::tab:selected {background:#28476c; color:#cce5ff; font-weight:600;}
 
 /* The search box, both selectors and the interchangeable Search/Stop
    buttons share a single 30 pt frame, even when macOS changes focus. */
@@ -1096,7 +1106,7 @@ QWidget#SearchWidget > QPushButton#stopButton {
     background:#0066db; border-color:#0066db; color:white;
 }
 QWidget#SearchWidget > QPushButton#searchButton:hover:enabled,
-QWidget#SearchWidget > QPushButton#stopButton:hover:enabled {background:#1479f0;}
+QWidget#SearchWidget > QPushButton#stopButton:hover:enabled {background:#005ec9;}
 QWidget#SearchWidget > QPushButton#searchButton:pressed:enabled,
 QWidget#SearchWidget > QPushButton#stopButton:pressed:enabled {background:#0053b4;}
 QWidget#SearchWidget > QPushButton#pluginsButton {
@@ -1126,10 +1136,10 @@ QWidget#SearchWidget QTabWidget#tabWidget::pane {
 QWidget#SearchWidget QTabWidget#tabWidget::tab-bar {alignment:left;}
 QWidget#SearchWidget QTabBar {qproperty-drawBase:false; border:none; background:transparent;}
 QWidget#SearchWidget QTabBar::tab {
-    background:#414141; color:#eeeeee; border:none;
+    background:transparent; color:#eeeeee; border:none;
     padding:0 12px 0 6px; margin:3px 4px 3px 0; height:26px; border-radius:10px; font-size:12px;
 }
-QWidget#SearchWidget QTabBar::tab:selected {background:#203d60; color:#eeeeee;}
+QWidget#SearchWidget QTabBar::tab:selected {background:#28476c; color:#cce5ff; font-weight:600;}
 QWidget#SearchWidget QTabBar::tab:hover:!selected {background:#515156;}
 QWidget#SearchWidget QTabBar::close-button {image:url(:/uitheme/search-close.svg); width:14px; height:14px; margin:0 -2px 0 2px;}
 QWidget#SearchWidget QTabBar::close-button:hover {background:#565656; border-radius:8px;}
@@ -1164,7 +1174,7 @@ QWidget#SearchJobWidget QAbstractSpinBox::down-button {subcontrol-position:botto
 QWidget#SearchJobWidget QAbstractSpinBox::up-arrow {image:url(:/uitheme/chevron-up.svg);width:8px;height:5px;}
 QWidget#SearchJobWidget QAbstractSpinBox::down-arrow {image:url(:/uitheme/chevron.svg);width:8px;height:5px;}
 QWidget#SearchJobWidget QTreeView#resultsBrowser {
-    border:none; padding:0; background:#201e1f; alternate-background-color:#2d2b2c;
+    border:none; padding:0; background:#201e1f; alternate-background-color:#272628;
     qproperty-alternatingRowColors:true;
 }
 QWidget#SearchJobWidget QTreeView#resultsBrowser::item {min-height:28px; padding:0 4px;}
@@ -1179,7 +1189,7 @@ QDialog#PluginSelectDialog QTreeWidget#pluginsTree QHeaderView::section {padding
 /* Search plugins and the source picker use their own buttons. */
 QDialog#PluginSelectDialog QTreeWidget#pluginsTree {
     border:1px solid #414144; border-radius:10px; padding:5px;
-    background:#201e1f; alternate-background-color:#2d2b2c; qproperty-alternatingRowColors:true;
+    background:#201e1f; alternate-background-color:#272628; qproperty-alternatingRowColors:true;
     min-height:202px;
 }
 QDialog#PluginSelectDialog QTreeWidget#pluginsTree QHeaderView {qproperty-defaultSectionSize:194;}
@@ -1206,5 +1216,20 @@ QDialog#PluginSourceDialog QPushButton:pressed {background:#616166;}
 QDialog#PluginSelectDialog QPushButton:default,
 QDialog#PluginSourceDialog QPushButton:default {background:#0066db; border-color:#0066db; color:white;}
 QDialog#PluginSelectDialog QPushButton:default:hover,
-QDialog#PluginSourceDialog QPushButton:default:hover {background:#1479f0;}
+QDialog#PluginSourceDialog QPushButton:default:hover {background:#005ec9;}
 QDialog#PluginSelectDialog QPushButton:disabled {background:#3a3a3d; border-color:#49494c; color:#99999f;}
+
+
+/* Focus indicators have the same box as the ordinary check marks. */
+QDialog QCheckBox::indicator:focus:enabled,
+QDialog QGroupBox::indicator:focus:enabled { image:url(:/uitheme/file-off-focus.svg); }
+QDialog QCheckBox::indicator:focus:checked:enabled,
+QDialog QGroupBox::indicator:focus:checked:enabled { image:url(:/uitheme/file-on-focus.svg); }
+
+/* Dim an inactive selection when the view forwards State_Active. */
+TransferListWidget::item:selected:!active,
+QStackedWidget#stackedProperties QTreeView::item:selected:!active,
+TorrentContentWidget#filesList::branch:adjoins-item:selected:!active,
+TrackerListWidget::branch:adjoins-item:selected:!active {
+    background-color:#414349; color:#e7e6e6;
+}
