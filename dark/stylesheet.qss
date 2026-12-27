@@ -391,13 +391,14 @@ QWidget#centralWidget > QTabWidget::pane {
     padding: 0 2px 0 0;
 }
 QStackedWidget#qt_tabwidget_stackedwidget > QSplitter > QSplitter {
-    /* The 25 pt tabs and two 5 pt margins sit outside the stacked pages. */
-    background: #292929;
-    background-image: url(:/uitheme/footer.svg);
-    background-position: bottom center;
-    background-repeat: repeat-x;
-    border: none;
-    border-radius: 12px;
+    /* Paint the 35 pt tab strip with fixed 12 pt corners. Slicing the 2x
+       artwork avoids Qt's hard bitmap clip. Cancel the frame inset so the
+       splitter and its children keep their original hit areas. */
+    background: transparent;
+    border: 0 solid transparent;
+    border-width: 0 13px 35px 13px;
+    padding: 0 -13px -35px -13px;
+    border-image: url(:/uitheme/footer.svg) 0 26 70 26 stretch stretch;
 }
 QStackedWidget#qt_tabwidget_stackedwidget > QSplitter > QSplitter::handle {
     height: 7px;
@@ -1032,3 +1033,178 @@ TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-ch
 TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-children:hover:closed {
     image: url(:/uitheme/next.svg); padding-right: 14px;
 }
+
+/* Keep the canvas behind both splitters identical to their corner pixels.
+   QMacStyle otherwise repaints native window material when focus changes. */
+QWidget#centralWidget,
+QWidget#centralWidget > QTabWidget,
+QWidget#centralWidget > QTabWidget > QStackedWidget#qt_tabwidget_stackedwidget,
+QWidget#centralWidget > QTabWidget > QStackedWidget#qt_tabwidget_stackedwidget > QSplitter {
+    background:#292929;
+    border:none;
+}
+QWidget#centralWidget > QTabWidget::tab-bar { alignment:center; }
+QWidget#centralWidget > QTabWidget > QTabBar {
+    qproperty-drawBase:false; background:transparent; border:none;
+}
+QWidget#centralWidget > QTabWidget > QTabBar::tab {
+    background:#414141; color:#eeeeee;
+    border:none; border-radius:13px;
+    min-width:112px; height:26px;
+    padding:0 12px; margin:0 2px 6px;
+    font-size:12px; font-weight:500;
+}
+QWidget#centralWidget > QTabWidget > QTabBar::tab:hover:!selected {background:#565656;}
+QWidget#centralWidget > QTabWidget > QTabBar::tab:selected {background:#0066db; color:white;}
+
+/* The search box, both selectors and the interchangeable Search/Stop
+   buttons share a single 30 pt frame, even when macOS changes focus. */
+QWidget#SearchWidget { background:#292929; border:0; }
+QWidget#SearchWidget > QLineEdit#lineEditSearchPattern,
+QWidget#SearchWidget > QComboBox,
+QWidget#SearchWidget > QPushButton {
+    background:#414141; color:#eeeeee;
+    border:1px solid #49494c; border-radius:15px;
+    padding:0 11px; margin:0;
+    min-height:28px; max-height:28px; font-size:13px;
+}
+QWidget#SearchWidget > QLineEdit#lineEditSearchPattern {
+    background:#242426; padding:0 4px; min-width:96px;
+    selection-background-color:#0066d9; selection-color:white;
+}
+QWidget#SearchWidget > QComboBox {padding-right:27px;}
+QWidget#SearchWidget > QComboBox::down-arrow {right:4px;}
+QWidget#SearchWidget QComboBox::drop-down {
+    width:24px; border:none; background:transparent;
+}
+QWidget#SearchWidget QComboBox::down-arrow {
+    image:url(:/uitheme/chevron.svg); width:10px; height:7px;
+}
+QWidget#SearchWidget QComboBox QAbstractItemView::item {padding:0 8px;}
+QWidget#SearchWidget > QComboBox:hover:enabled,
+QWidget#SearchWidget > QPushButton#pluginsButton:hover {background:#515156;}
+QWidget#SearchWidget > QLineEdit#lineEditSearchPattern:focus,
+QWidget#SearchWidget QComboBox:focus,
+QWidget#SearchWidget QAbstractSpinBox:focus,
+QWidget#SearchWidget QWidget#SearchJobWidget > QLineEdit:focus {
+    border-color:#409cff;
+}
+QWidget#SearchWidget > QPushButton#searchButton,
+QWidget#SearchWidget > QPushButton#stopButton {
+    min-width:76px; max-width:76px; font-weight:500;
+    margin:0 0 4px;
+    background:#0066db; border-color:#0066db; color:white;
+}
+QWidget#SearchWidget > QPushButton#searchButton:hover:enabled,
+QWidget#SearchWidget > QPushButton#stopButton:hover:enabled {background:#1479f0;}
+QWidget#SearchWidget > QPushButton#searchButton:pressed:enabled,
+QWidget#SearchWidget > QPushButton#stopButton:pressed:enabled {background:#0053b4;}
+QWidget#SearchWidget > QPushButton#pluginsButton {
+    background:#454548; font-size:12px; padding:0 14px;
+}
+QWidget#SearchWidget > QPushButton#pluginsButton:pressed {background:#616166;}
+QWidget#SearchWidget > QLineEdit#lineEditSearchPattern:disabled,
+QWidget#SearchWidget > QComboBox:disabled,
+QWidget#SearchWidget > QPushButton#searchButton:disabled {
+    color:#99999f; background:#3a3a3d; border-color:#434346;
+}
+
+/* The inner tab widget is also present before the first search. */
+QWidget#SearchWidget QStackedWidget#stackedPages {
+    background:#373737; border:none; border-radius:12px; padding:6px;
+}
+QWidget#SearchWidget QWidget#emptyPage QLabel {
+    qproperty-wordWrap:true; background:transparent;
+    padding:14px; color:#bdbdc3; font-size:13px;
+}
+QWidget#SearchWidget QTabWidget#tabWidget::pane {
+    border:none; border-radius:8px; padding:3px;
+    background-color:#201e1f;
+    background-image:url(:/uitheme/search-empty.svg);
+    background-position:center; background-repeat:no-repeat;
+}
+QWidget#SearchWidget QTabWidget#tabWidget::tab-bar {alignment:left;}
+QWidget#SearchWidget QTabBar {qproperty-drawBase:false; border:none; background:transparent;}
+QWidget#SearchWidget QTabBar::tab {
+    background:#414141; color:#eeeeee; border:none;
+    padding:0 12px 0 6px; margin:3px 4px 3px 0; height:26px; border-radius:10px; font-size:12px;
+}
+QWidget#SearchWidget QTabBar::tab:selected {background:#203d60; color:#eeeeee;}
+QWidget#SearchWidget QTabBar::tab:hover:!selected {background:#515156;}
+QWidget#SearchWidget QTabBar::close-button {image:url(:/uitheme/search-close.svg); width:14px; height:14px; margin:0 -2px 0 2px;}
+QWidget#SearchWidget QTabBar::close-button:hover {background:#565656; border-radius:8px;}
+
+/* qBittorrent keeps the result filter and all ranges in one horizontal layout. */
+QWidget#SearchJobWidget {qproperty-autoFillBackground:true;}
+QWidget#SearchJobWidget QLabel {color:#b4b4ba; font-size:11px;}
+QWidget#SearchJobWidget QLabel#resultsLbl {qproperty-wordWrap:true; min-width:104px; max-width:114px;}
+QWidget#SearchJobWidget > QLineEdit,
+QWidget#SearchJobWidget QComboBox,
+QWidget#SearchJobWidget QAbstractSpinBox {
+    background:#303032; color:#eeeeee;
+    font-size:12px; border-radius:7px; border:1px solid #49494c;
+    padding:0 6px; min-height:23px; max-height:23px; margin:0;
+}
+QWidget#SearchJobWidget > QLineEdit {border-radius:12px; padding:0 2px; min-width:200px; font-size:11px;}
+QWidget#SearchJobWidget QComboBox {padding:0 3px 0 5px;}
+QWidget#SearchJobWidget QComboBox#filterMode {font-size:11px;}
+QWidget#SearchJobWidget QTreeView#resultsBrowser QHeaderView {qproperty-stretchLastSection:true;}
+QWidget#SearchJobWidget QComboBox::drop-down {width:16px;}
+QWidget#SearchJobWidget QComboBox::down-arrow {width:8px;height:6px;}
+QWidget#SearchJobWidget QAbstractSpinBox {padding:0 17px 0 4px;}
+QWidget#SearchJobWidget QSpinBox {min-width:32px;max-width:32px;}
+QWidget#SearchJobWidget QDoubleSpinBox {min-width:50px;max-width:50px;}
+QWidget#SearchJobWidget QAbstractSpinBox::up-button,
+QWidget#SearchJobWidget QAbstractSpinBox::down-button {
+    subcontrol-origin:border; width:15px; height:12px;
+    border:none; background:transparent;
+}
+QWidget#SearchJobWidget QAbstractSpinBox::up-button {subcontrol-position:top right;}
+QWidget#SearchJobWidget QAbstractSpinBox::down-button {subcontrol-position:bottom right;}
+QWidget#SearchJobWidget QAbstractSpinBox::up-arrow {image:url(:/uitheme/chevron-up.svg);width:8px;height:5px;}
+QWidget#SearchJobWidget QAbstractSpinBox::down-arrow {image:url(:/uitheme/chevron.svg);width:8px;height:5px;}
+QWidget#SearchJobWidget QTreeView#resultsBrowser {
+    border:none; padding:0; background:#201e1f; alternate-background-color:#2d2b2c;
+    qproperty-alternatingRowColors:true;
+}
+QWidget#SearchJobWidget QTreeView#resultsBrowser::item {min-height:28px; padding:0 4px;}
+/* Right-aligned result counts need room for macOS's sort chevron. */
+QWidget#SearchJobWidget QTreeView#resultsBrowser QHeaderView::section:up-arrow,
+QWidget#SearchJobWidget QTreeView#resultsBrowser QHeaderView::section:down-arrow {
+    padding-right:22px;
+}
+QWidget#SearchJobWidget QTreeView#resultsBrowser QHeaderView::section,
+QDialog#PluginSelectDialog QTreeWidget#pluginsTree QHeaderView::section {padding:6px 9px;}
+
+/* Search plugins and the source picker use their own buttons. */
+QDialog#PluginSelectDialog QTreeWidget#pluginsTree {
+    border:1px solid #414144; border-radius:10px; padding:5px;
+    background:#201e1f; alternate-background-color:#2d2b2c; qproperty-alternatingRowColors:true;
+    min-height:202px;
+}
+QDialog#PluginSelectDialog QTreeWidget#pluginsTree QHeaderView {qproperty-defaultSectionSize:194;}
+QDialog#PluginSelectDialog QTreeWidget#pluginsTree::item {min-height:28px; padding:0 5px;}
+QDialog#PluginSelectDialog QTreeWidget#pluginsTree::item:!selected {color:#eeeeee;}
+QDialog#PluginSelectDialog QLabel#lbl_plugins,
+QDialog#PluginSourceDialog QLabel#source_lbl {
+    color:#f5f5f7; font-weight:600; text-decoration:none; padding:0 0 4px;
+}
+QDialog#PluginSelectDialog QLabel#label,
+QDialog#PluginSelectDialog QLabel#getNewPlugin_lbl {
+    font-style:normal; font-size:12px; color:#bdbdc3; padding:3px 0;
+}
+QDialog#PluginSelectDialog QPushButton,
+QDialog#PluginSourceDialog QPushButton {
+    min-height:26px;max-height:26px; padding:0 12px; margin:0;
+    border-radius:8px; border:1px solid #555559;
+    background:#454548; color:#f3f3f5; font-size:13px;
+}
+QDialog#PluginSelectDialog QPushButton:hover:enabled,
+QDialog#PluginSourceDialog QPushButton:hover:enabled {background:#515156;}
+QDialog#PluginSelectDialog QPushButton:pressed,
+QDialog#PluginSourceDialog QPushButton:pressed {background:#616166;}
+QDialog#PluginSelectDialog QPushButton:default,
+QDialog#PluginSourceDialog QPushButton:default {background:#0066db; border-color:#0066db; color:white;}
+QDialog#PluginSelectDialog QPushButton:default:hover,
+QDialog#PluginSourceDialog QPushButton:default:hover {background:#1479f0;}
+QDialog#PluginSelectDialog QPushButton:disabled {background:#3a3a3d; border-color:#49494c; color:#99999f;}
