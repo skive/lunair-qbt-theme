@@ -2,7 +2,7 @@ QMainWindow, QDialog, QStatusBar, QToolBar { background:#292929; color:#eeeeee; 
 QLabel:enabled, QPushButton:enabled, QCheckBox:enabled, QRadioButton:enabled, QGroupBox:enabled { color:#eeeeee; }
 /* Overflow is an overlay. Skip Qt's vertical toolbar animation. */
 QMainWindow#MainWindow { qproperty-animated: false; }
-/* Finder-style controls. Qt creates separate QToolButtons and spacer
+/* Toolbar controls. Qt creates separate QToolButtons and spacer
    widgets on macOS, so :first and :last don't identify the segments. */
 QToolBar {
     qproperty-iconSize: 23px 23px;
@@ -355,14 +355,14 @@ TorrentContentWidget#filesList::indicator:indeterminate {image: url(:/uitheme/fi
    same label that the view paints. The peer model returns text only. */
 TransferListWidget, TorrentContentWidget#filesList,
 QProgressBar[visible="false"][value="-1"], QLabel#labelProgressVal {
-    font-family: "QBT Finder Values", ".AppleSystemUIFont";
+    font-family: "QBT Lunair Values", ".AppleSystemUIFont";
 }
 /* The gauge resolves its fill to the current text brush. Its labels use
-   a separate neutral OpenType layer in QBT Finder Gauges 1.1. */
+   a separate neutral OpenType layer in QBT Lunair Gauges 1.1. */
 PeerListWidget {
     color: #409cff;
     selection-color: #ffffff;
-    font-family: "QBT Finder Gauges", ".AppleSystemUIFont";
+    font-family: "QBT Lunair Gauges", ".AppleSystemUIFont";
 }
 
 /* Keep the scrollbar outside the painted rows, including at the bottom edge. */
@@ -568,7 +568,7 @@ TagFilterWidget > QMenu::item,
 TrackersFilterWidget > QMenu::item,
 TrackerStatusFilterWidget > QMenu::item,
 StatusFilterWidget > QMenu::item {
-    font-family: "QBT Finder Actions", ".AppleSystemUIFont";
+    font-family: "QBT Lunair Actions", ".AppleSystemUIFont";
     font-size: 13px;
 }
 QMenu[title="Отображение столбцов"]::indicator,
