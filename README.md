@@ -4,7 +4,11 @@ Light and dark themes for the **qBittorrent desktop app on macOS**. Both tested 
 
 [Русская инструкция](README.ru.md) · **[Download both for macOS ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-and-Dark-macOS.zip)** · [Light ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-macOS.zip) · [Dark ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Dark-macOS.zip)
 
-**Lunair 1.1** works with the official qBittorrent app. Transfer icons and slim progress bars show the torrent state. Blue means downloading, green means seeding or completed, and gray means a stopped download. An up arrow marks seeding torrents and a checkmark marks completed ones.
+**Lunair 1.1.1** highlights the active tab below the transfer list in bright blue in both themes. Short, faint lines in the header show where to drag to resize columns.
+
+Transfer icons and slim progress bars show the torrent state. Blue means downloading, green means seeding or completed, and gray means a stopped download. An up arrow marks seeding torrents and a checkmark marks completed ones.
+
+Upgrading from 1.1.0? Replace the `.qbtheme` files and restart qBittorrent. The fonts and settings are unchanged.
 
 Upgrading from 1.0? Replace the `.qbtheme` files, enable both settings in [step 4](#install-on-macos) and restart qBittorrent. Keep your existing fonts.
 
