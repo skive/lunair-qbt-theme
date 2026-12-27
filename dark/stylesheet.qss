@@ -279,7 +279,8 @@ QMenu {
 }
 /* The checkable torrent actions are separate TriStateWidgets. */
 QMenu::item, QMenu TriStateWidget::item {
-    padding: 6px 24px 6px 14px;
+    /* Qt adds a separate gutter for checks. Keep plain text menus compact. */
+    padding: 6px 24px 6px 10px;
     border: none;
     border-radius: 7px;
     background: transparent;
@@ -312,7 +313,8 @@ QProgressBar[visible="false"][value="-1"] {
     border: 2px solid #515154;
     border-radius: 2px;
     padding: -2px;
-    margin: 14px 48px 14px 5px;
+    /* Allow a decimal separator and one fractional digit in the system face. */
+    margin: 14px 52px 14px 5px;
     text-align: right center;
     color: #e6e6e6;
 }
@@ -376,10 +378,10 @@ TransferListWidget, TorrentContentWidget#filesList,
 QProgressBar[visible="false"][value="-1"], QLabel#labelProgressVal {
     font-family: "QBT Lunair Values", ".AppleSystemUIFont";
 }
-/* The gauge resolves its fill to the current text brush. Its labels use
-   a separate neutral OpenType layer in QBT Lunair Gauges 1.1. */
+/* Qt shares this brush between ordinary system text and the optional
+   gauge fill. Keep the table readable even without the color font. */
 PeerListWidget {
-    color: #409cff;
+    color: #cce5ff;
     selection-color: #ffffff;
     font-family: "QBT Lunair Gauges", ".AppleSystemUIFont";
 }
@@ -882,7 +884,7 @@ QWidget#pageGeneral QFrame#lineBelowBars {max-height:0; border:none; background:
 QWidget#pageGeneral QWidget#groupBar {background:#303032; border-radius:8px; border:1px solid #414144; padding:1px 2px;}
 QWidget#pageGeneral QWidget#groupBar QLabel {color:#d8d8dc; font-size:12px; min-height:16px;}
 QWidget#pageGeneral QWidget#groupBar QLabel#labelProgressVal,
-QWidget#pageGeneral QWidget#groupBar QLabel#labelAverageAvailabilityVal {color:#f3f3f5; min-width:41px; qproperty-alignment:'AlignRight|AlignVCenter';}
+QWidget#pageGeneral QWidget#groupBar QLabel#labelAverageAvailabilityVal {color:#f3f3f5; min-width:48px; qproperty-alignment:'AlignRight|AlignVCenter';}
 QWidget#pageGeneral QGroupBox {
     background:#303032; border:1px solid #414144; border-radius:10px;
     margin:0; padding:29px 2px 4px; font-size:13px;
