@@ -1,49 +1,85 @@
-# Lunair Dark
+# Lunair
 
-A dark theme for the **qBittorrent desktop app on macOS**. Tested with qBittorrent 5.2.3 and the Russian interface.
+Light and dark themes for the **qBittorrent desktop app on macOS**. Both tested with qBittorrent 5.2.3.
 
-[Русская инструкция](README.ru.md) · [Theme file](Lunair-Dark.qbtheme) · [Companion fonts](LunairNumerals/)
+[Русская инструкция](README.ru.md) · **[Download both for macOS ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-and-Dark-macOS.zip)** · [Light ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-macOS.zip) · [Dark ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Dark-macOS.zip)
 
-![Lunair Dark in English with an icon-only toolbar and the Content tab](docs/en-icons.png)
+Each ZIP includes the theme files, matching fonts and setup instructions in English and Russian.
 
-[English with labels](docs/en-labels.png) · [Русский, только значки](docs/preview.png) · [Русский, текст сбоку](docs/ru-labels.png)
+Both themes give the transfer list and details pane separate rounded frames. Slim progress bars show whole percentages. Search tabs keep results separate, with filters for names, file sizes and seed counts.
 
-*These previews use sample data rendered in Qt. Click an image to see it at full resolution.*
+## Lunair Light
 
-Lunair groups toolbar buttons, gives the transfer list and details pane separate rounded frames, and keeps the selected row visible across columns. The sidebar uses folder, tag and globe icons. Thin progress bars turn white on a selected row.
+White panels, a soft gray sidebar and a light blue selection keep filenames, status icons and percentages easy to read.
 
-### Text beside icons
-
-![English interface with text beside the toolbar icons and progress in the Peers tab](docs/en-labels.png)
+![Lunair Light in English with an icon-only toolbar and the Content tab](docs/light-en-icons.png)
 
 <details>
-<summary>Russian interface in both toolbar modes</summary>
+<summary>Text beside icons, Search and Russian previews</summary>
 
-![Russian interface with icons only](docs/preview.png)
+![Lunair Light in English with labels and the Peers tab](docs/light-en-labels.png)
 
-![Russian interface with text beside icons](docs/ru-labels.png)
+![Search with sample results in Lunair Light](docs/light-en-search.png)
+
+![Lunair Light in Russian with icons only](docs/light-ru-icons.png)
+
+![Lunair Light in Russian with labels and the Peers tab](docs/light-ru-labels.png)
+
+![Search in Russian in Lunair Light](docs/light-ru-search.png)
 
 </details>
 
+## Lunair Dark
+
+Graphite panels and a dark sidebar frame the transfer list. Thin progress bars turn white in the selected row.
+
+![Lunair Dark in English with an icon-only toolbar and the Content tab](docs/en-icons.png)
+
+<details>
+<summary>Text beside icons, Search and Russian previews</summary>
+
+![Lunair Dark in English with labels and the Peers tab](docs/en-labels.png)
+
+![Search with sample results in Lunair Dark](docs/dark-en-search.png)
+
+![Lunair Dark in Russian with icons only](docs/preview.png)
+
+![Lunair Dark in Russian with labels and the Peers tab](docs/ru-labels.png)
+
+![Search in Russian in Lunair Dark](docs/dark-ru-search.png)
+
+</details>
+
+*All previews use sample data rendered in Qt. Click an image for full resolution.*
+
 ## Install on macOS
 
-1. Choose **Code → Download ZIP** on GitHub and unzip the archive. Keep `Lunair-Dark.qbtheme` in a permanent location. qBittorrent loads it at startup.
-2. In **Font Book**, install the three files starting with `QBTLunair` from [LunairNumerals](LunairNumerals/). If upgrading from an earlier build, install all three QBT Lunair fonts along with the updated theme. The source font `Inter.ttf` is only used for development.
-3. In qBittorrent, open **Settings → Behavior**, enable **Use custom UI Theme**, select `Lunair-Dark.qbtheme`, then quit and reopen the app.
+1. Unzip your download. Keep the `.qbtheme` files in a permanent folder. qBittorrent reads the active file at startup.
+2. Open the `LunairNumerals` folder and install the `QBTLunair*.ttf` files in **Font Book**. Each single-theme ZIP contains three fonts. The combined ZIP contains four. If you already have Lunair Dark, add only `QBTLunairLightGauges.ttf` for Light.
+3. In qBittorrent, open **Settings → Behavior**. Set **Color scheme** as shown below, enable **Use custom UI Theme** and choose the matching file. Quit and reopen qBittorrent.
 
-To switch back, turn off the custom theme and restart qBittorrent. The three QBT fonts can then be removed in Font Book.
+| Color scheme | Theme | Peer progress font |
+| --- | --- | --- |
+| Light | [Lunair-Light.qbtheme](Lunair-Light.qbtheme) | QBTLunairLightGauges.ttf |
+| Dark | [Lunair-Dark.qbtheme](Lunair-Dark.qbtheme) | QBTLunairGauges.ttf |
+
+Both themes use `QBTLunairValues.ttf` and `QBTLunairActions.ttf`. To switch themes, repeat step 3. To restore the original appearance, disable the custom theme, select **System** for the color scheme and restart the app.
+
+To show the Search tab, choose **View → Search Engine**.
 
 ## Compatibility
 
-- **QBT Lunair Values** displays whole percentages. **QBT Lunair Gauges** draws progress bars in the Peers tab. The underlying values and sorting stay unchanged.
+- **QBT Lunair Values** displays whole percentages. The two **Gauges** fonts draw progress bars in the Peers tab. The underlying values and sorting stay unchanged.
 - **QBT Lunair Actions** adds icons to Russian menu labels. Other languages and future translations may show plain text. A category named like a command can pick up the command icon.
 - Widget spacing and column sizes target the default macOS text size. Other Qt versions and display settings can change the layout. The Web UI is separate.
 
 ## Build from source
 
-The editable theme lives in [dark/](dark/). With Python and the Qt 6 resource compiler on your PATH, run `python3 build_theme.py` from the repository root. Set `RCC` to an explicit compiler path if needed.
+The themes share a layout and SVG shapes in [dark/](dark/). The [light/](light/) folder contains the light configuration, color map and style overrides. The builder applies them in a temporary directory, leaving the base files intact.
 
-For a complete build including the three fonts, use Python 3.14 and the pinned dependencies.
+Run `python3 build_theme.py` to compile both files, or pass `light` or `dark` to build one. The builder looks for Qt 6's `rcc` or `pyside6-rcc` on your PATH. Set `RCC` to an explicit compiler path if needed.
+
+For a complete build including the four fonts, use Python 3.14 and the pinned dependencies.
 
 ```sh
 python3.14 -m venv .venv
@@ -55,8 +91,8 @@ python LunairNumerals/actions.py
 python LunairNumerals/check.py
 ```
 
-The theme compiler checks SVG syntax and resource references before replacing `Lunair-Dark.qbtheme`. The tests check the family names and stylesheet references for all three fonts. The numeric tests cover percentages from 0 to 100 in steps of 0.1 with both decimal separators.
+The theme compiler checks SVG syntax and resource references before replacing each theme file. The tests check the family names and stylesheet references for all four fonts. The numeric tests cover percentages from 0 to 100 in steps of 0.1 with both decimal separators.
 
 ## Fonts
 
-[Inter](https://github.com/rsms/inter) and the derived QBT Lunair fonts are distributed under the [SIL Open Font License 1.1](LunairNumerals/OFL.txt). The three custom font families have their own names so they can coexist with system fonts.
+[Inter](https://github.com/rsms/inter) and the derived QBT Lunair fonts are distributed under the [SIL Open Font License 1.1](LunairNumerals/OFL.txt). The four custom font families have their own names so they can coexist with system fonts.
