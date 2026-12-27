@@ -222,6 +222,13 @@ QListView { background:#2c2b2a; }
 QListView::item { min-height:29px; border-radius:7px; }
 QHeaderView, QHeaderView::section { background:#292929; color:#bdbdbd; font-size:11px; border:none; }
 QHeaderView::section { padding:6px 4px; border-bottom:1px solid #454545; }
+/* Mark the resize edge without changing the section width or hit area. */
+QHeaderView::section:horizontal:first, QHeaderView::section:horizontal:middle {
+    background-image: url(:/uitheme/header-divider.svg);
+    background-origin: border;
+    background-position: right center;
+    background-repeat: no-repeat;
+}
 QSplitter::handle { background:#414141; }
 PropertiesWidget > QPushButton, QPushButton#selectAllButton, QPushButton#selectNoneButton { border:none; background:#414141; border-radius:12px; padding:5px 10px; font-size:12px; }
 PropertiesWidget > QPushButton { background:transparent; color:#cdcdcf; }
@@ -231,7 +238,9 @@ PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {
     background: #0066db;
     color: white; font-weight:600;
 }
-PropertiesWidget > QPushButton:pressed:hover { background: #1275e8; }
+PropertiesWidget > QPushButton:pressed:hover, PropertiesWidget > QPushButton:checked:hover {
+    background: #1275e8; color: white;
+}
 PropertiesWidget > QPushButton[text="Главное"], PropertiesWidget > QPushButton[text="General"] {margin-left:7px;}
 PropertiesWidget > QPushButton[text="Скорость"], PropertiesWidget > QPushButton[text="Speed"] {margin-right:7px;}
 
