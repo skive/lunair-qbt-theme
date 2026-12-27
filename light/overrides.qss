@@ -10,7 +10,8 @@ StatusBar > .QWidget > QPushButton:pressed:enabled { color:#14151b; }
 QHeaderView, QHeaderView::section {background:#ffffff;}
 PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover,
 QPushButton#selectNoneButton:hover {color:#17181b;}
-PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {color:#0057ae;}
+PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked,
+PropertiesWidget > QPushButton:pressed:hover {background:#dbebff; color:#0057ae;}
 
 
 /* Use a quieter, tinted surface for navigation than for files. */
