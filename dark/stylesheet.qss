@@ -1,0 +1,1034 @@
+QMainWindow, QDialog, QStatusBar, QToolBar { background:#292929; color:#eeeeee; border:none; }
+QLabel:enabled, QPushButton:enabled, QCheckBox:enabled, QRadioButton:enabled, QGroupBox:enabled { color:#eeeeee; }
+/* Overflow is an overlay. Skip Qt's vertical toolbar animation. */
+QMainWindow#MainWindow { qproperty-animated: false; }
+/* Finder-style controls. Qt creates separate QToolButtons and spacer
+   widgets on macOS, so :first and :last don't identify the segments. */
+QToolBar {
+    qproperty-iconSize: 23px 23px;
+    padding: 3px;
+    spacing: 0;
+}
+/* Native spacers between action groups, and before the URL button. */
+QToolBar#toolBar > .QWidget[minimumWidth="16"] { min-width: 9px; max-width: 9px; }
+QToolBar#toolBar > .QWidget[minimumWidth="8"] { min-width: 0px; max-width: 0px; }
+QToolBar#toolBar > QToolButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #434343, stop:1 #3d3d3d);
+    border: 1px solid #1e1e1e;
+    border-radius: 18px;
+    color: #ededf0;
+    font-size: 12px;
+    font-weight: 500;
+    /* Icon and text rows share a 40 pt minimum. Stacked captions can grow. */
+    min-height: 23px;
+    margin: 2px 0;
+    padding: 4px;
+}
+QToolBar#toolBar > QToolButton:disabled { color: #98989b; }
+QToolBar#toolBar > QToolButton[text="Удалить"],
+QToolBar#toolBar > QToolButton[text="Remove"] {
+    margin-left: 8px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть"],
+QToolBar#toolBar > QToolButton[text="Open"],
+QToolBar#toolBar > QToolButton[text="Запустить"],
+QToolBar#toolBar > QToolButton[text="Start"] {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть адрес"],
+QToolBar#toolBar > QToolButton[text="Open URL"],
+QToolBar#toolBar > QToolButton[text="Остановить"],
+QToolBar#toolBar > QToolButton[text="Stop"] {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+/* The overflow slot can take 21 pt from the widest buttons. Reserve
+   space in the two long captions when Qt measures them. In both paint
+   states use normal word spacing. Icon-only widths are unaffected. */
+QToolBar#toolBar > QToolButton[text="Открыть адрес"],
+QToolBar#toolBar > QToolButton[text="Создать торрент"] { word-spacing: 8px; }
+QToolBar#toolBar > QToolButton:open,
+QToolBar#toolBar > QToolButton:closed { word-spacing: 0px; }
+/* Keep the 21 pt target from QMacStyle. The width limits the
+   centred artwork to 20 pt even when captions add a second line. */
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button {
+    qproperty-icon: none;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    border-image: none;
+    margin: 0 1px 0 0;
+    padding: 0;
+    image: url(:/uitheme/bar-more.svg);
+}
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button:checked { image: url(:/uitheme/bar-collapse.svg); }
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button:hover:enabled { image: url(:/uitheme/bar-more-hover.svg); }
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button:checked:hover:enabled { image: url(:/uitheme/bar-collapse-hover.svg); }
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button:pressed:enabled { image: url(:/uitheme/bar-more-down.svg); }
+QToolBar#toolBar > QToolButton#qt_toolbar_ext_button:checked:pressed:enabled { image: url(:/uitheme/bar-collapse-down.svg); }
+QToolBar#toolBar > QToolButton[popupMode="1"] {
+    margin-left: 4px;
+    padding-left: 8px;
+    margin-right: 6px;
+    padding-right: 21px;
+}
+QToolBar#toolBar > QToolButton::menu-button {
+    background: transparent;
+    border: none;
+    width: 21px;
+}
+QToolBar#toolBar > QToolButton::menu-arrow, QToolBar#toolBar QComboBox::down-arrow {
+    image: url(:/uitheme/chevron.svg);
+    width: 10px;
+    height: 7px;
+}
+/* Mode changes do not repolish Qt widget property selectors. Slice the
+   2x frame and inset together, letting only the centre stretch. Compensate
+   the 17 pt edge in padding so that glyphs and the lock menu never move. */
+QToolBar#toolBar > QToolButton:hover:enabled {
+    background: transparent;
+    border: 17px solid transparent;
+    border-radius: 0;
+    border-image: url(:/uitheme/bar-hover.svg) 34 34 34 34 stretch stretch;
+    padding: -12px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Open"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Запустить"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Start"]:hover:enabled {
+    border-image: url(:/uitheme/bar-hover-start.svg) 34 34 34 34 stretch stretch;
+    padding: -12px -12px -12px -11px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть адрес"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Open URL"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Остановить"]:hover:enabled,
+QToolBar#toolBar > QToolButton[text="Stop"]:hover:enabled {
+    border-image: url(:/uitheme/bar-hover-end.svg) 34 34 34 34 stretch stretch;
+    padding: -12px -11px -12px -12px;
+}
+QToolBar#toolBar > QToolButton:pressed:enabled {
+    background: transparent;
+    border: 17px solid transparent;
+    border-radius: 0;
+    border-image: url(:/uitheme/bar-down.svg) 34 34 34 34 stretch stretch;
+    padding: -12px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Open"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Запустить"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Start"]:pressed:enabled {
+    border-image: url(:/uitheme/bar-down-start.svg) 34 34 34 34 stretch stretch;
+    padding: -12px -12px -12px -11px;
+}
+QToolBar#toolBar > QToolButton[text="Открыть адрес"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Open URL"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Остановить"]:pressed:enabled,
+QToolBar#toolBar > QToolButton[text="Stop"]:pressed:enabled {
+    border-image: url(:/uitheme/bar-down-end.svg) 34 34 34 34 stretch stretch;
+    padding: -12px -11px -12px -12px;
+}
+/* The menu holds :pressed after :hover is lost. */
+QToolBar#toolBar > QToolButton[popupMode="1"]:hover:enabled,
+QToolBar#toolBar > QToolButton[popupMode="1"]:pressed:enabled { padding: -12px 5px -12px -8px; }
+
+QToolBar#toolBar QLineEdit, QToolBar#toolBar QComboBox {
+    background: #414141;
+    color: #eee;
+    border: 1px solid #1e1e1e;
+    border-radius: 18px;
+    padding: 0 11px;
+    min-height: 34px;
+}
+QToolBar#toolBar QComboBox {
+    /* Preserve a gap before overflow when the lock wraps on its own. */
+    margin-right: 4px;
+    padding-right: 25px;
+    padding-left: 14px;
+}
+QToolBar#toolBar QComboBox::drop-down {
+    width: 29px;
+    border: none;
+    background: transparent;
+}
+QToolBar#toolBar QComboBox:hover { background: #505050; }
+QToolBar#toolBar QLineEdit:focus { border-color:#479bff; }
+QToolBar#toolBar QLabel:enabled { color:#bfbfbf; font-size:12px; }
+QToolBar#toolBar > QToolButton[text="Открыть"], QToolBar#toolBar > QToolButton[text="Open"] { margin-left: 7px; }
+QToolBar#toolBar QLineEdit { max-height: 34px; }
+QToolBar#toolBar > .QWidget { max-height: 40px; }
+QWidget#pageContents QLineEdit { background:#414141; border:1px solid #494949; border-radius:15px; min-height:29px; padding:0 10px; color:white; }
+QWidget#pageContents QLineEdit:focus { border-color:#479bff; }
+/* Status strip. Let the client switch icons as the connection and rate
+   limits change, including the latched alternative-speed button. */
+QStatusBar::item { border: none; }
+StatusBar > .QWidget > QLabel:enabled { color: #bcbcc2; font-size: 12px; }
+StatusBar > .QWidget > QLabel[text^="Узлы DHT"],
+StatusBar > .QWidget > QLabel[text^="DHT:"] {
+    padding-left: 22px;
+    background: transparent url(:/uitheme/status-nodes.svg) no-repeat left center;
+}
+StatusBar > .QWidget > QFrame[frameShape="5"] {
+    background: #535356;
+    border: none;
+    min-width: 1px;
+    max-width: 1px;
+    min-height: 14px;
+    max-height: 14px;
+}
+StatusBar > .QWidget > QPushButton {
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 0;
+    min-width: 28px;
+    font-size: 12px;
+    font-weight: 400;
+    qproperty-iconSize: 24px 18px;
+}
+StatusBar > .QWidget > QPushButton:enabled { color: #dedee2; }
+/* qBittorrent gives only the two rate controls a local text-align rule.
+   A stable width for ordinary values can grow to include limits and totals. */
+StatusBar > .QWidget > QPushButton[styleSheet^="text-align"] {
+    qproperty-iconSize: 18px 18px;
+    min-width: 154px;
+    qproperty-minimumSize: 0px 0px;
+    padding: 4px 6px;
+}
+StatusBar > .QWidget > QPushButton:hover:enabled { background: #414143; color: #ffffff; }
+StatusBar > .QWidget > QPushButton:pressed:enabled { background: #505053; color: #ffffff; }
+
+QTreeView, QTableView, QListView { background:#201e1f; alternate-background-color:#2d2b2c; selection-background-color:#0058cc; selection-color:white; color:#e7e6e6; border:none; padding:0 7px; outline:none; }
+QTreeView::item, QTableView::item { min-height:34px; }
+/* Draw a single highlight across the columns, including both end caps. */
+QTreeView::item:selected, QTableView::item:selected {
+    background-color: #0058cc;
+    color: #ffffff;
+    border: none;
+}
+
+QTreeView::item:first:selected, QTableView::item:first:selected { border-top-left-radius:6px; border-bottom-left-radius:6px; }
+QTreeView::item:last:selected, QTableView::item:last:selected { border-top-right-radius:6px; border-bottom-right-radius:6px; }
+QTreeView::item:only-one:selected, QTableView::item:only-one:selected { border-radius: 6px; }
+QListView { background:#2c2b2a; }
+QListView::item { min-height:29px; border-radius:7px; }
+QHeaderView, QHeaderView::section { background:#292929; color:#bdbdbd; font-size:11px; border:none; }
+QHeaderView::section { padding:6px 4px; border-bottom:1px solid #454545; }
+QSplitter::handle { background:#414141; }
+PropertiesWidget > QPushButton, QPushButton#selectAllButton, QPushButton#selectNoneButton { border:none; background:#414141; border-radius:12px; padding:5px 10px; font-size:12px; }
+PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover, QPushButton#selectNoneButton:hover { background:#565656; color:white; }
+/* PropTabBar::setCurrentIndex uses setDown(), including after mouse release. */
+PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {
+    background: #0066db;
+    color: white;
+}
+PropertiesWidget > QPushButton:pressed:hover { background: #1275e8; }
+PropertiesWidget > QPushButton[text="Главное"], PropertiesWidget > QPushButton[text="General"] {margin-left:7px;}
+PropertiesWidget > QPushButton[text="Скорость"], PropertiesWidget > QPushButton[text="Speed"] {margin-right:7px;}
+
+/* Set the list delegate before qBittorrent attaches the combo to its toolbar.
+   The macOS menu delegate clips the second option in the themed filter. */
+QComboBox { combobox-popup: 0; }
+QComboBox QAbstractItemView {
+    background: #373737;
+    color: #f3f3f3;
+    border: 1px solid #585858;
+    border-radius: 12px;
+    padding: 5px;
+    min-width: 128px;
+    outline: none;
+}
+QToolBar#toolBar QComboBox QAbstractItemView { min-width: 178px; }
+QToolBar#toolBar QComboBox QAbstractItemView::item { padding: 0 9px; }
+QComboBox QAbstractItemView::item {
+    padding: 0 3px;
+    min-height: 28px;
+    border: none;
+    border-radius: 7px;
+}
+QComboBox QAbstractItemView::item:selected {
+    color: white;
+    background: #0066d9;
+}
+
+/* In-window popup menus */
+QMenu {
+    background: #353535;
+    color: #f4f4f4;
+    border: 1px solid #575757;
+    border-radius: 12px;
+    padding: 5px;
+}
+/* The checkable torrent actions are separate TriStateWidgets. */
+QMenu::item, QMenu TriStateWidget::item {
+    padding: 6px 24px 6px 14px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+}
+QMenu::item:selected:enabled, QMenu TriStateWidget::item:selected:enabled { background: #0066d9; color: white; }
+QMenu::item:disabled, QMenu TriStateWidget::item:disabled { color: #939393; }
+QMenu::separator { height: 1px; background: #545454; margin: 4px 9px; }
+QMenu::icon, QMenu::indicator, QMenu TriStateWidget::indicator {
+    subcontrol-origin: padding;
+    subcontrol-position: center left;
+    left: 7px;
+}
+QMenu TriStateWidget::indicator { width: 20px; }
+QMenu::right-arrow {
+    image: url(:/uitheme/next.svg);
+    width: 8px;
+    height: 12px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    right: 9px;
+}
+
+/* ProgressBarPainter passes values via a style option. Its hidden QProgressBar
+   keeps value -1. In a 34 pt row Qt gets 32 pt, leaving 4 pt after margins. */
+QProgressBar[visible="false"][value="-1"] {
+    border: none;
+    background-color: #515154;
+    border-radius: 2px;
+    margin: 14px 48px 14px 5px;
+    text-align: right center;
+    color: #e6e6e6;
+}
+QProgressBar[visible="false"][value="-1"]::chunk { background: #409cff; border-radius: 2px; }
+QProgressBar[visible="false"][value="-1"]:selected { background: #4685cc; }
+QProgressBar[visible="false"][value="-1"]::chunk:selected { background: #ffffff; }
+
+/* Text fields in the peer model lack the vertical centering flag. */
+PeerListWidget::text {
+    subcontrol-position: center left;
+    height: 16px;
+}
+TransferListWidget::item:middle { padding-left: 6px; }
+
+/* The search field shares its row with the two selection actions. */
+QWidget#pageContents LineEdit {
+    margin: 6px 7px 6px 0px;
+    min-width: 204px;
+    max-width: 204px;
+    min-height: 23px;
+    max-height: 23px;
+    border-radius: 12px;
+    padding: 0 2px;
+    font-size: 12px;
+}
+QPushButton#selectAllButton { margin: 6px 0 6px 7px; }
+QPushButton#selectNoneButton { margin: 6px 0 6px 0; }
+
+/* The indentation and name have separate backgrounds in QTreeView.
+   Keep the outer radius and fill just the joint beside the disclosure. */
+TorrentContentWidget#filesList { show-decoration-selected: 0; }
+TorrentContentWidget#filesList::branch:adjoins-item:selected {
+    margin: 0 -7px 0 5px;
+    background: #0058cc;
+}
+TorrentContentWidget#filesList::branch:adjoins-item:has-children:selected:open {
+    image: url(:/uitheme/chevron.svg);
+    padding-right: 12px;
+}
+TorrentContentWidget#filesList::branch:adjoins-item:has-children:selected:closed {
+    image: url(:/uitheme/next.svg);
+    padding-right: 12px;
+}
+
+/* Partial, complete and excluded downloads in the file tree. */
+TorrentContentWidget#filesList::indicator {
+    width: 14px;
+    height: 14px;
+    border: none;
+    image: url(:/uitheme/file-off.svg);
+}
+TorrentContentWidget#filesList::indicator:checked {image: url(:/uitheme/file-on.svg);}
+TorrentContentWidget#filesList::indicator:indeterminate {image: url(:/uitheme/file-mixed.svg);}
+
+/* Optional numeral faces. The hidden progress widget must measure the
+   same label that the view paints. The peer model returns text only. */
+TransferListWidget, TorrentContentWidget#filesList,
+QProgressBar[visible="false"][value="-1"], QLabel#labelProgressVal {
+    font-family: "QBT Finder Values", ".AppleSystemUIFont";
+}
+/* The gauge resolves its fill to the current text brush. Its labels use
+   a separate neutral OpenType layer in QBT Finder Gauges 1.1. */
+PeerListWidget {
+    color: #409cff;
+    selection-color: #ffffff;
+    font-family: "QBT Finder Gauges", ".AppleSystemUIFont";
+}
+
+/* Keep the scrollbar outside the painted rows, including at the bottom edge. */
+TorrentContentWidget#filesList::item:middle { padding-left: 6px; }
+TorrentContentWidget#filesList QScrollBar:horizontal {
+    border: none; background: #201e1f; height: 10px; margin: 0 7px;
+}
+TorrentContentWidget#filesList QScrollBar:vertical {
+    border: none; background: #201e1f; width: 10px; margin: 0;
+}
+TorrentContentWidget#filesList QScrollBar::handle {
+    border-radius: 3px; background: #78787b;
+}
+TorrentContentWidget#filesList QScrollBar::handle:horizontal {min-width:28px; margin: 2px 0;}
+TorrentContentWidget#filesList QScrollBar::handle:vertical {min-height:28px; margin: 0 2px;}
+TorrentContentWidget#filesList QScrollBar::handle:hover { background: #a0a0a4; }
+TorrentContentWidget#filesList QScrollBar::add-line, TorrentContentWidget#filesList QScrollBar::sub-line {
+    width: 0; height: 0; border: 0; background: none;
+}
+TorrentContentWidget#filesList QScrollBar::sub-page, TorrentContentWidget#filesList QScrollBar::add-page { background: transparent; }
+
+/* The transfer tab holds a vertical splitter with the two independent panes. */
+QWidget#centralWidget > QTabWidget::pane {
+    background: #292929;
+    border: none;
+    padding: 0 2px 0 0;
+}
+QStackedWidget#qt_tabwidget_stackedwidget > QSplitter > QSplitter {
+    /* The 25 pt tabs and two 5 pt margins sit outside the stacked pages. */
+    background: #292929;
+    background-image: url(:/uitheme/footer.svg);
+    background-position: bottom center;
+    background-repeat: repeat-x;
+    border: none;
+    border-radius: 12px;
+}
+QStackedWidget#qt_tabwidget_stackedwidget > QSplitter > QSplitter::handle {
+    height: 7px;
+    background: #292929;
+    background-image: url(:/uitheme/grip.svg);
+    background-repeat: no-repeat;
+    background-position: top center;
+}
+QSplitter > TransferListWidget {
+    background: #201e1f;
+    border: 6px solid #373737;
+    border-radius: 12px;
+    padding: 0 3px;
+    /* Keep a gap above the tabs when qBittorrent hides the splitter handle. */
+    margin-bottom: 4px;
+}
+PropertiesWidget > QStackedWidget#stackedProperties {
+    background: #373737;
+    border: none;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 6px 6px 0 6px;
+}
+QStackedWidget#stackedProperties QTreeView, QStackedWidget#stackedProperties QListView {
+    padding: 0 3px;
+    border-radius: 6px;
+}
+QWidget#pageContents LineEdit { margin: 0 1px 5px 0; }
+QPushButton#selectAllButton { margin: 0 0 5px 1px; }
+QPushButton#selectNoneButton { margin: 0 0 5px 0; }
+
+/* Options and the confirmation sheet use native macOS layouts with different
+   content insets. Keep all check marks in the centre of their text line. */
+QDialog#OptionsDialog QCheckBox, QDialog#DeletionConfirmationDialog QCheckBox {
+    spacing: 7px;
+    min-height: 22px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-style: normal;
+}
+QDialog#OptionsDialog QCheckBox::indicator, QDialog#OptionsDialog QGroupBox::indicator,
+QDialog#DeletionConfirmationDialog QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    image: url(:/uitheme/file-off.svg);
+}
+QDialog#OptionsDialog QCheckBox::indicator:checked, QDialog#OptionsDialog QGroupBox::indicator:checked,
+QDialog#DeletionConfirmationDialog QCheckBox::indicator:checked { image: url(:/uitheme/file-on.svg); }
+QDialog#OptionsDialog QCheckBox::indicator:disabled, QDialog#OptionsDialog QGroupBox::indicator:disabled { image: url(:/uitheme/check-off-disabled.svg); }
+QDialog#OptionsDialog QCheckBox::indicator:checked:disabled, QDialog#OptionsDialog QGroupBox::indicator:checked:disabled { image: url(:/uitheme/check-on-disabled.svg); }
+QDialog#OptionsDialog QCheckBox:disabled, QDialog#OptionsDialog QLabel:disabled, QDialog#OptionsDialog QGroupBox:disabled { color: #99999f; }
+QDialog#DeletionConfirmationDialog QToolButton#rememberBtn {
+    min-width: 32px; max-width:32px; min-height:32px; max-height:32px;
+    margin: 0; padding: 0; border:none; border-radius: 8px; background:#39393b;
+}
+QDialog#DeletionConfirmationDialog QToolButton#rememberBtn:hover:enabled { background:#515154; }
+QDialog#DeletionConfirmationDialog QToolButton#rememberBtn:disabled { background:transparent; }
+QDialog#DeletionConfirmationDialog QCheckBox#checkRemoveContent { padding-left: 2px; }
+QDialog#OptionsDialog QSplitter#hsplitter::handle { width: 8px; height: 8px; background: #292929; }
+/* Nine 66 pt items and two 4 pt insets fill the 602 pt sidebar on macOS.
+   Paint the gap inside each item so the last caption stays in the viewport. */
+QDialog#OptionsDialog QListWidget#tabSelection {
+    qproperty-iconSize: 24px 24px;
+    qproperty-spacing: 0;
+    background: #303032; color: #e7e7e9; padding: 3px 4px;
+    border: 1px solid #414144; border-radius: 12px; font-size:12px;
+}
+QDialog#OptionsDialog QListWidget#tabSelection::item {
+    border: 1px solid transparent;
+    margin: 1px 0; padding: 6px 0 10px;
+}
+QDialog#OptionsDialog QListWidget#tabSelection::item:selected {
+    background: #203d60; color: white; border: 1px solid #396392;
+}
+QDialog#OptionsDialog QListWidget#tabSelection::item:hover:!selected { background: #404042; }
+QDialog#OptionsDialog QScrollArea { background: #242425; border: 1px solid #414144; border-radius: 12px; padding: 2px; }
+QDialog#OptionsDialog QScrollArea > QWidget > .QWidget { background: #242425; }
+QDialog#OptionsDialog QGroupBox {
+    background: #303032; border: 1px solid #414144; border-radius: 10px;
+    margin: 0; padding: 21px 2px 1px 2px;
+    font-size: 13px;
+}
+QDialog#OptionsDialog QGroupBox::title {
+    subcontrol-origin: border;
+    subcontrol-position: top left;
+    left: 15px; top: 9px;
+    background:transparent;
+    color:#f5f5f7; spacing: 7px;
+}
+QDialog#OptionsDialog QGroupBox QGroupBox {
+    background: #37373a; border: none; border-radius: 8px;
+    padding: 20px 0 0 0; margin: 0;
+}
+QDialog#OptionsDialog QGroupBox QGroupBox::title { left: 12px; top: 8px; }
+QDialog#OptionsDialog QGroupBox QGroupBox QGroupBox { background:#3d3d40; }
+QDialog#OptionsDialog QCheckBox { min-height: 20px; }
+QDialog#OptionsDialog QLineEdit, QDialog#OptionsDialog QPlainTextEdit {
+    background: #242426; color: #eeeeef; border: 1px solid #49494c;
+    padding: 3px 6px; border-radius: 6px;
+}
+QDialog#OptionsDialog QLineEdit:focus, QDialog#OptionsDialog QPlainTextEdit:focus {border-color:#409cff;}
+QDialog#OptionsDialog QLineEdit:disabled, QDialog#OptionsDialog QPlainTextEdit:disabled {color:#949499; background: #2b2b2d;}
+QDialog#OptionsDialog QAbstractSpinBox QLineEdit, QDialog#OptionsDialog QComboBox QLineEdit { background:transparent; border: none; padding:0; }
+QDialog#OptionsDialog QToolButton {background:#454548; border:none; border-radius:6px; padding:4px;}
+QDialog#OptionsDialog QToolButton:hover:enabled {background:#515156;}
+QDialog#OptionsDialog QToolButton:pressed:enabled {background:#5b5b60;}
+QDialog#OptionsDialog QTableWidget {
+    border: 1px solid #414144; border-radius: 10px; padding: 6px;
+    gridline-color: #363639;
+    background: #29292b; alternate-background-color:#303032;
+}
+QDialog#OptionsDialog QTableWidget QLabel {
+    qproperty-wordWrap: true; min-width: 365px; max-width: 392px; padding: 0 7px; font-size: 12px;
+}
+QDialog#OptionsDialog QTableWidget QCheckBox { min-height: 0; padding-left: 9px; }
+QDialog#OptionsDialog QTableWidget QHeaderView { qproperty-defaultSectionSize: 40; }
+
+QDialog#OptionsDialog QGroupBox::title:disabled {color: #a4a4a8;}
+QDialog#OptionsDialog QCheckBox:focus, QDialog#DeletionConfirmationDialog QCheckBox:focus { color: #b7d9ff; }
+
+
+QDialog#OptionsDialog QAbstractSpinBox {
+    background: #232325; color:#f2f2f4; border: 1px solid #49494c;
+    border-radius: 6px; padding: 3px 22px 3px 7px; min-height: 16px;
+}
+QDialog#OptionsDialog QAbstractSpinBox:disabled {background:#2b2b2d; color:#949499;}
+QDialog#OptionsDialog QAbstractSpinBox:focus {border-color:#409cff;}
+QDialog#OptionsDialog QAbstractSpinBox::up-button, QDialog#OptionsDialog QAbstractSpinBox::down-button {
+    subcontrol-origin: border;
+    width: 18px; height:12px; border:none; background:#49494c;
+}
+QDialog#OptionsDialog QAbstractSpinBox::up-button {subcontrol-position:top right; border-top-right-radius:6px;}
+QDialog#OptionsDialog QAbstractSpinBox::down-button {subcontrol-position:bottom right; border-bottom-right-radius:6px;}
+QDialog#OptionsDialog QAbstractSpinBox::up-button:disabled, QDialog#OptionsDialog QAbstractSpinBox::down-button:disabled { background:#39393c; }
+QDialog#OptionsDialog QAbstractSpinBox::up-button:pressed, QDialog#OptionsDialog QAbstractSpinBox::down-button:pressed { background:#0066d9; }
+QDialog#OptionsDialog QAbstractSpinBox::up-arrow {image:url(:/uitheme/chevron-up.svg); width:9px; height:6px;}
+QDialog#OptionsDialog QAbstractSpinBox::down-arrow {image:url(:/uitheme/chevron.svg); width:9px; height:6px;}
+QDialog#OptionsDialog QTableWidget QComboBox {margin: 3px 8px; }
+QDialog#OptionsDialog QTableWidget QAbstractSpinBox { margin: 7px 8px; min-height:0; }
+QDialog#OptionsDialog QTableWidget QLineEdit {margin: 7px 8px;}
+QDialog#OptionsDialog QTableWidget QAbstractSpinBox QLineEdit {margin: 0;}
+QDialog#OptionsDialog QGroupBox#groupSavingManagement QLabel { qproperty-wordWrap:true; }
+QDialog#OptionsDialog QLabel#labelCategoryDefaultPathChanged {min-width: 327px;}
+QDialog#OptionsDialog QCheckBox#checkBoxFreeDiskSpaceStatusBar,
+QDialog#OptionsDialog QCheckBox#checkBoxPerformanceWarning,
+QDialog#OptionsDialog QCheckBox#checkBoxExternalIPStatusBar,
+QDialog#OptionsDialog QCheckBox#checkPreallocateAll,
+QDialog#OptionsDialog QCheckBox#checkAppendqB,
+QDialog#OptionsDialog QCheckBox#checkUnwantedFolder,
+QDialog#OptionsDialog QCheckBox#checkRecursiveDownload {padding-left: 15px;}
+
+/* qBittorrent on macOS hides QAction icons. Scope the command font to
+   these menus and their submenus. Don't decorate column or tag names. */
+TransferListWidget QMenu::item:!exclusive:!non-exclusive,
+TorrentContentWidget QMenu::item:!exclusive:!non-exclusive,
+PeerListWidget QMenu::item:!exclusive:!non-exclusive,
+TrackerListWidget QMenu::item:!exclusive:!non-exclusive,
+PropertiesWidget > QMenu::item,
+PropertiesWidget QLabel > QMenu::item,
+LineEdit > QMenu#qt_edit_menu::item:!exclusive:!non-exclusive,
+LineEdit FilterPatternFormatMenu::item,
+SpeedWidget > QMenu::item,
+CategoryFilterWidget > QMenu::item,
+TagFilterWidget > QMenu::item,
+TrackersFilterWidget > QMenu::item,
+TrackerStatusFilterWidget > QMenu::item,
+StatusFilterWidget > QMenu::item {
+    font-family: "QBT Finder Actions", ".AppleSystemUIFont";
+    font-size: 13px;
+}
+QMenu[title="Отображение столбцов"]::indicator,
+SpeedWidget > QMenu::indicator, LineEdit FilterPatternFormatMenu::indicator {
+    width: 20px;
+}
+
+/* Reserve the gauge width and leave the text columns flexible. */
+PeerListWidget QHeaderView::section, TrackerListWidget QHeaderView::section { padding: 6px 3px; }
+TrackerListWidget { qproperty-indentation: 14; }
+QPushButton#trackerUpButton, QPushButton#trackerDownButton {
+    min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px;
+    background:#464649; border:none; border-radius: 7px; padding: 0;
+}
+QPushButton#trackerUpButton:hover:enabled, QPushButton#trackerDownButton:hover:enabled { background:#565659; }
+QPushButton#trackerUpButton:pressed, QPushButton#trackerDownButton:pressed { background:#0066db; }
+
+PeerListWidget, TrackerListWidget { font-size: 12px; }
+PeerListWidget QHeaderView::section:first, TrackerListWidget QHeaderView::section:first {
+    padding-right: 14px;
+}
+TrackerListWidget { show-decoration-selected: 0; }
+TrackerListWidget::branch:adjoins-item:selected {
+    margin: 0 -7px 0 4px;
+    background: #0058cc;
+}
+TrackerListWidget::branch:adjoins-item:has-children:selected:open {
+    image: url(:/uitheme/chevron.svg); padding-right: 9px;
+}
+TrackerListWidget::branch:adjoins-item:has-children:selected:closed {
+    image: url(:/uitheme/next.svg); padding-right: 9px;
+}
+
+PeerListWidget QHeaderView, TrackerListWidget QHeaderView,
+PeerListWidget QHeaderView::section, TrackerListWidget QHeaderView::section {
+    font-size: 10px;
+}
+
+/* Torrent Creator. Qt Designer gives the three sections a shared zero-gap
+   layout. Space the cards inside the scroll area and keep the footer fixed. */
+QDialog#TorrentCreatorDialog QScrollArea#scrollArea,
+QDialog#TorrentCreatorDialog QWidget#scrollAreaWidgetContents {
+    background: #292929; border: none;
+}
+QDialog#TorrentCreatorDialog QGroupBox {
+    background: #303032; border: 1px solid #414144; border-radius: 10px;
+    margin: 0 0 8px; padding: 21px 2px 0;
+    font-size: 13px;
+}
+QDialog#TorrentCreatorDialog QGroupBox#groupBox_3 { margin-bottom: 0; }
+QDialog#TorrentCreatorDialog QGroupBox::title {
+    subcontrol-origin: border; subcontrol-position: top left;
+    left: 13px; top: 9px; background: transparent;
+    color: #f5f5f7; font-weight: 600;
+}
+QDialog#TorrentCreatorDialog QLabel {color:#d8d8dc; font-size:13px;}
+QDialog#TorrentCreatorDialog QLabel#label_2 {
+    color: #afafb5; font-size:12px; border: 1px dashed #68686b;
+    border-radius: 7px; padding: 0 6px; min-height:24px; max-height:24px;
+}
+QDialog#TorrentCreatorDialog QLineEdit,
+QDialog#TorrentCreatorDialog QTextEdit {
+    background: #242426; color: #eeeeef; border: 1px solid #49494c;
+    padding: 3px 7px; border-radius: 6px; selection-background-color: #0066d9;
+}
+QDialog#TorrentCreatorDialog QLineEdit {min-height:18px;}
+QDialog#TorrentCreatorDialog QTextEdit {min-height: 37px; padding: 2px 4px; }
+QDialog#TorrentCreatorDialog QLineEdit:focus,
+QDialog#TorrentCreatorDialog QTextEdit:focus {border:1px solid #409cff;}
+QDialog#TorrentCreatorDialog QLabel#lbl_announce_url,
+QDialog#TorrentCreatorDialog QLabel#urlSeeds_lbl,
+QDialog#TorrentCreatorDialog QLabel#lbl_comment {
+    qproperty-alignment: 'AlignLeft|AlignTop';
+    qproperty-indent: 0; padding-top: 7px;
+}
+/* The native combo layout overlaps the label by 3 pt and offsets its
+   baseline by 1 pt. Match both rows with the entry column below. */
+QDialog#TorrentCreatorDialog QLabel#txtPieceSize,
+QDialog#TorrentCreatorDialog QLabel#labelTorrentFormat { min-width: 123px; }
+QDialog#TorrentCreatorDialog QLabel#label,
+QDialog#TorrentCreatorDialog QGroupBox#groupBox_3 QLabel { min-width: 120px; }
+QDialog#TorrentCreatorDialog QComboBox {
+    background: #454548; color:#f2f2f4; border:1px solid #555559;
+    border-radius: 6px; padding: 0 24px 0 9px;
+    min-height:24px; min-width:69px; max-width:69px; margin-bottom:2px;
+}
+QDialog#TorrentCreatorDialog QComboBox::drop-down {
+    width: 23px; border: none; background: transparent;
+}
+QDialog#TorrentCreatorDialog QComboBox::down-arrow {
+    image: url(:/uitheme/chevron.svg); width:10px; height:7px;
+}
+QDialog#TorrentCreatorDialog QComboBox QAbstractItemView { min-width: 90px; }
+QDialog#TorrentCreatorDialog QComboBox:hover:enabled { background:#515156; }
+QDialog#TorrentCreatorDialog QComboBox:focus { border-color:#409cff; }
+QDialog#TorrentCreatorDialog QCheckBox {
+    spacing: 7px; min-height: 22px; margin: 0; padding: 0 0 0 2px;
+    border:none; background:transparent; font-size:13px;
+}
+QDialog#TorrentCreatorDialog QCheckBox::indicator {
+    width:14px; height:14px; image:url(:/uitheme/file-off.svg);
+}
+QDialog#TorrentCreatorDialog QCheckBox::indicator:checked {image:url(:/uitheme/file-on.svg);}
+QDialog#TorrentCreatorDialog QCheckBox::indicator:disabled {image:url(:/uitheme/check-off-disabled.svg);}
+QDialog#TorrentCreatorDialog QCheckBox::indicator:disabled:checked {image:url(:/uitheme/check-on-disabled.svg);}
+QDialog#TorrentCreatorDialog QCheckBox:focus { color:#b7d9ff; }
+QDialog#TorrentCreatorDialog QGroupBox QPushButton {
+    background: #454548; border: 1px solid #555559; border-radius: 7px;
+    padding: 0 7px; min-height: 24px; color: #f3f3f5;
+}
+QDialog#TorrentCreatorDialog QGroupBox QPushButton:hover:enabled { background:#515156; }
+QDialog#TorrentCreatorDialog QGroupBox QPushButton:pressed:enabled { background:#616166; }
+QDialog#TorrentCreatorDialog QGroupBox QPushButton:focus { border-color:#409cff; }
+QDialog#TorrentCreatorDialog QLabel#labelTotalPieces {color:#ededf1;}
+QDialog#TorrentCreatorDialog QCheckBox:disabled, QDialog#TorrentCreatorDialog QGroupBox QPushButton:disabled,
+QDialog#TorrentCreatorDialog QComboBox:disabled, QDialog#TorrentCreatorDialog QLineEdit:disabled,
+QDialog#TorrentCreatorDialog QTextEdit:disabled { color:#99999f; }
+QDialog#TorrentCreatorDialog QProgressBar#progressBar {
+    text-align: right center; color:#dedee2; margin: 6px 50px 6px 0;
+    min-height:6px; max-height:6px; border:none; border-radius:3px; background:#4d4d52;
+}
+QDialog#TorrentCreatorDialog QProgressBar#progressBar::chunk { background:#409cff; border-radius:3px; }
+
+/* The macOS button's layout rectangle is inset at the bottom. */
+QDialog#TorrentCreatorDialog QGroupBox QPushButton { margin-bottom:4px; }
+QDialog#TorrentCreatorDialog QLabel#progressLbl { qproperty-indent: 0; margin-left:15px; min-width:120px; }
+
+/* Add Torrent and Open URL share the same buttons as the creator. */
+QDialog#AddNewTorrentDialog QLabel,
+QDialog#DownloadFromURLDialog QLabel {color:#d8d8dc; font-size:13px;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton,
+QDialog#AddNewTorrentDialog QPushButton#buttonSave {
+    background:#454548; color:#f3f3f5; border:1px solid #555559;
+    border-radius:7px; padding:0 10px; min-height:24px;
+}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton:hover:enabled,
+QDialog#AddNewTorrentDialog QPushButton#buttonSave:hover:enabled {background:#515156;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton:pressed:enabled,
+QDialog#AddNewTorrentDialog QPushButton#buttonSave:pressed:enabled {background:#616166;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton:focus,
+QDialog#AddNewTorrentDialog QPushButton#buttonSave:focus {border-color:#409cff;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton:disabled,
+QDialog#AddNewTorrentDialog QPushButton#buttonSave:disabled {background:#3a3a3d; border-color:#49494c; color:#99999f;}
+QDialog#DownloadFromURLDialog QLabel#downloadURL_lbl {font-weight:600; color:#f5f5f7;}
+QDialog#DownloadFromURLDialog QLabel#label_infos {
+    color:#bdbdc3; font-size:12px; font-style:normal; qproperty-wordWrap:true;
+}
+QDialog#DownloadFromURLDialog QTextEdit#textUrls,
+QDialog#AddNewTorrentDialog QLineEdit#tagsLineEdit {
+    background:#242426; color:#eeeeef; border:1px solid #49494c;
+    padding:3px 7px; border-radius:7px; selection-background-color:#0066d9;
+}
+QDialog#DownloadFromURLDialog QTextEdit#textUrls:focus,
+QDialog#AddNewTorrentDialog QLineEdit#tagsLineEdit:focus {border-color:#409cff;}
+
+/* Two columns, with a separate scrollable comment and fixed footer. */
+QDialog#AddNewTorrentDialog QScrollArea#scrollArea_2,
+QDialog#AddNewTorrentDialog QWidget#scrollAreaWidgetContents_2 {
+    background:#292929; border:none;
+}
+QDialog#AddNewTorrentDialog QSplitter#splitter::handle {width:14px; height:14px; background:#292929;}
+QDialog#AddNewTorrentDialog QGroupBox {
+    background:#303032; border:1px solid #414144; border-radius:10px;
+    margin:0; padding:16px 0 -3px; font-size:13px;
+}
+QDialog#AddNewTorrentDialog QGroupBox::title {
+    subcontrol-origin:border; subcontrol-position:top left;
+    left:11px; top:6px; background:transparent;
+    color:#f5f5f7; font-weight:600;
+}
+/* Align the nested path and its browser with the primary path. */
+QDialog#AddNewTorrentDialog QGroupBox#groupBoxDownloadPath {
+    border:none; background:transparent; padding:10px -12px -12px;
+    margin:0; spacing:7px;
+}
+QDialog#AddNewTorrentDialog QGroupBox#groupBoxDownloadPath::title {left:0; top:0; font-weight:400; spacing:5px;}
+QDialog#AddNewTorrentDialog QCheckBox {
+    spacing:7px; min-height:16px; margin:0; padding:0;
+    border:none; background:transparent; font-size:13px;
+}
+QDialog#AddNewTorrentDialog QCheckBox::indicator,
+QDialog#AddNewTorrentDialog QGroupBox::indicator,
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::indicator {
+    width:14px; height:14px; border:none; image:url(:/uitheme/file-off.svg);
+}
+QDialog#AddNewTorrentDialog QCheckBox::indicator:checked,
+QDialog#AddNewTorrentDialog QGroupBox::indicator:checked,
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::indicator:checked {image:url(:/uitheme/file-on.svg);}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::indicator:indeterminate {image:url(:/uitheme/file-mixed.svg);}
+QDialog#AddNewTorrentDialog QCheckBox::indicator:disabled,
+QDialog#AddNewTorrentDialog QGroupBox::indicator:disabled {image:url(:/uitheme/check-off-disabled.svg);}
+QDialog#AddNewTorrentDialog QCheckBox::indicator:checked:disabled,
+QDialog#AddNewTorrentDialog QGroupBox::indicator:checked:disabled {image:url(:/uitheme/check-on-disabled.svg);}
+QDialog#AddNewTorrentDialog QCheckBox:focus {color:#b7d9ff;}
+QDialog#AddNewTorrentDialog QComboBox {
+    background:#454548; color:#f2f2f4; border:1px solid #555559;
+    border-radius:6px; padding:0 23px 0 8px; min-height:24px; margin:0;
+}
+/* Reserve space for the longer metadata condition in magnet mode. */
+QDialog#AddNewTorrentDialog QComboBox#stopConditionComboBox {min-width:166px;}
+QDialog#AddNewTorrentDialog QComboBox:editable {background:#242426; border-color:#49494c;}
+QDialog#AddNewTorrentDialog QComboBox QLineEdit {color:#eeeef0; background:transparent; border:none; padding:0; margin:0;}
+QDialog#AddNewTorrentDialog QComboBox::drop-down {width:23px; border:none; background:transparent;}
+QDialog#AddNewTorrentDialog QComboBox::down-arrow {image:url(:/uitheme/chevron.svg); width:10px; height:7px;}
+QDialog#AddNewTorrentDialog QComboBox:!editable:hover:enabled {background:#515156;}
+QDialog#AddNewTorrentDialog QComboBox:focus {border-color:#409cff;}
+QDialog#AddNewTorrentDialog QComboBox:disabled {background:#363638; border-color:#434346;}
+QDialog#AddNewTorrentDialog QToolButton {
+    min-width:26px; min-height:24px; max-height:24px; border:1px solid #555559; border-radius:6px;
+    background:#454548; color:#f3f3f5; padding:0;
+}
+QDialog#AddNewTorrentDialog QToolButton#tagsEditButton {
+    qproperty-icon:url(:/uitheme/more.svg); qproperty-iconSize:14px 14px;
+}
+QDialog#AddNewTorrentDialog QToolButton:hover:enabled {background:#515156;}
+QDialog#AddNewTorrentDialog QToolButton:pressed:enabled {background:#616166;}
+QDialog#AddNewTorrentDialog QToolButton:focus {border-color:#409cff;}
+QDialog#AddNewTorrentDialog QToolButton:disabled {background:#38383a; border-color:#434346;}
+QDialog#AddNewTorrentDialog QCheckBox:disabled, QDialog#AddNewTorrentDialog QGroupBox:disabled,
+QDialog#AddNewTorrentDialog QLabel:disabled, QDialog#AddNewTorrentDialog QComboBox:disabled,
+QDialog#AddNewTorrentDialog QLineEdit:disabled {color:#99999f;}
+QDialog#AddNewTorrentDialog QLabel#tagsLabel {min-width:69px;}
+QDialog#AddNewTorrentDialog QGroupBox#infoGroup QLabel {font-size:12px;}
+QDialog#AddNewTorrentDialog QScrollArea#scrollArea {
+    background:#303032; border:none; min-height:17px;
+}
+QDialog#AddNewTorrentDialog QWidget#scrollAreaWidgetContents {background:#303032;}
+QDialog#AddNewTorrentDialog QLabel#labelSize,
+QDialog#AddNewTorrentDialog QLabel#labelDate,
+QDialog#AddNewTorrentDialog QLabel#labelInfohash1,
+QDialog#AddNewTorrentDialog QLabel#labelInfohash2,
+QDialog#AddNewTorrentDialog QLabel#labelComment {color:#ababaf;}
+QDialog#AddNewTorrentDialog QPushButton#buttonSave {margin:2px 0; min-height:26px;}
+QDialog#AddNewTorrentDialog QProgressBar#progMetaLoading {
+    background:#515154; border:none; border-radius:3px; margin:8px 0 0;
+    min-width:90px; max-width:110px; min-height:6px; max-height:6px;
+}
+QDialog#AddNewTorrentDialog QProgressBar#progMetaLoading::chunk {background:#409cff; border-radius:3px;}
+QDialog#AddNewTorrentDialog QLabel#lblMetaLoading {padding-top:8px; color:#bdbdc3; font-size:12px;}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView {
+    background:#252526; alternate-background-color:#2d2d2f; border:1px solid #414144;
+    border-radius:10px; padding:6px; show-decoration-selected:0;
+}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget QPushButton {margin-bottom:2px; font-size:12px;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget LineEdit {
+    margin-bottom:2px; min-width:132px; max-width:205px; min-height:24px; max-height:24px;
+    border:1px solid #555559; border-radius:13px; background:#414143;
+    color:#f5f5f7; padding:0 8px; font-size:12px;
+}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget LineEdit:focus {border-color:#409cff;}
+QDialog#AddNewTorrentDialog QWidget#layoutWidget LineEdit QToolButton {
+    border:none; background:transparent; min-width:0; min-height:0;
+}
+
+QDialog#AddNewTorrentDialog QLineEdit#tagsLineEdit {min-height:18px; max-height:18px;}
+QDialog#AddNewTorrentDialog QGroupBox#infoGroup QLabel#labelInfohash1Data,
+QDialog#AddNewTorrentDialog QGroupBox#infoGroup QLabel#labelInfohash2Data {font-size:11px;}
+QDialog#AddNewTorrentDialog QScrollBar:vertical {
+    background:#292929; width:12px; height:12px; margin:0; border:none;
+}
+QDialog#AddNewTorrentDialog QScrollBar::handle:vertical {
+    background:#68686c; border-radius:3px; min-height:24px; margin:0 0 0 6px;
+}
+QDialog#AddNewTorrentDialog QScrollBar::add-line:vertical,
+QDialog#AddNewTorrentDialog QScrollBar::sub-line:vertical {height:0; background:transparent;}
+QDialog#AddNewTorrentDialog QScrollBar::add-page:vertical,
+QDialog#AddNewTorrentDialog QScrollBar::sub-page:vertical {background:transparent;}
+
+/* The two right-aligned options share the second checkbox column. */
+QDialog#AddNewTorrentDialog QCheckBox#checkBoxRememberLastSavePath,
+QDialog#AddNewTorrentDialog QCheckBox#defaultCategoryCheckbox {min-width:310px;}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::item:middle {padding-right:5px;}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::branch:adjoins-item:selected {
+    margin:0 -7px 0 5px; background:#0058cc;
+}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::branch:adjoins-item:has-children:selected:open {
+    image:url(:/uitheme/chevron.svg); padding-right:12px;
+}
+QDialog#AddNewTorrentDialog QTreeView#contentTreeView::branch:adjoins-item:has-children:selected:closed {
+    image:url(:/uitheme/next.svg); padding-right:12px;
+}
+
+/* General tab. The two maps paint inside a 1 pt inset on each edge. */
+QWidget#pageGeneral PiecesBar {
+    min-height:6px; max-height:6px; border:none; margin:0; padding:0;
+    background:transparent;
+}
+QWidget#pageGeneral QScrollArea#scrollArea,
+QWidget#pageGeneral QWidget#scrollAreaWidgetContents {background:#242425; border:none; border-radius:7px;}
+QWidget#pageGeneral QFrame#lineBelowBars {max-height:0; border:none; background:transparent;}
+QWidget#pageGeneral QWidget#groupBar {background:#303032; border-radius:8px; border:1px solid #414144; padding:1px 2px;}
+QWidget#pageGeneral QWidget#groupBar QLabel {color:#d8d8dc; font-size:12px; min-height:16px;}
+QWidget#pageGeneral QWidget#groupBar QLabel#labelProgressVal,
+QWidget#pageGeneral QWidget#groupBar QLabel#labelAverageAvailabilityVal {color:#f3f3f5; min-width:41px; qproperty-alignment:'AlignRight|AlignVCenter';}
+QWidget#pageGeneral QGroupBox {
+    background:#303032; border:1px solid #414144; border-radius:10px;
+    margin:0; padding:29px 2px 4px; font-size:13px;
+}
+QWidget#pageGeneral QGroupBox::title {
+    subcontrol-origin:border; subcontrol-position:top left; left:13px; top:8px;
+    background:transparent; color:#f5f5f7; font-weight:600;
+}
+QWidget#pageGeneral QGroupBox QLabel {color:#b4b4ba; font-size:12px; margin:-2px 0 0;}
+QWidget#pageGeneral QGroupBox QLabel[objectName$="Val"] {color:#f0f0f3;}
+
+/* Share the label widths between the two independent grids. */
+QWidget#pageGeneral QLabel#labelTimeActive,
+QWidget#pageGeneral QLabel#labelTotalSize {min-width:106px;}
+QWidget#pageGeneral QLabel#labelETA,
+QWidget#pageGeneral QLabel#labelTotalPieces {min-width:118px;}
+QWidget#pageGeneral QLabel#labelConnections,
+QWidget#pageGeneral QLabel#labelCreatedBy {min-width:110px;}
+
+/* Keep the line box intact for arbitrary comments, creator strings and paths. */
+QWidget#pageGeneral QGroupBox QLabel#labelCreatedByVal,
+QWidget#pageGeneral QGroupBox QLabel#labelSavePathVal,
+QWidget#pageGeneral QGroupBox QLabel#labelCommentVal {margin:0;}
+QWidget#pageGeneral QGroupBox QLabel#labelComment {margin:0; qproperty-alignment:'AlignRight|AlignTop';}
+/* Wrap long values rather than forcing the right column off the viewport. */
+QWidget#pageGeneral QGroupBox QLabel#labelAddedOnVal,
+QWidget#pageGeneral QGroupBox QLabel#labelCompletedOnVal,
+QWidget#pageGeneral QGroupBox QLabel#labelCreatedOnVal,
+QWidget#pageGeneral QGroupBox QLabel#labelLastSeenCompleteVal,
+QWidget#pageGeneral QGroupBox QLabel#labelElapsedVal,
+QWidget#pageGeneral QGroupBox QLabel#labelDlTotalVal,
+QWidget#pageGeneral QGroupBox QLabel#labelUpTotalVal,
+QWidget#pageGeneral QGroupBox QLabel#labelDlSpeedVal,
+QWidget#pageGeneral QGroupBox QLabel#labelUpSpeedVal,
+QWidget#pageGeneral QGroupBox QLabel#labelTotalPiecesVal,
+QWidget#pageGeneral QGroupBox QLabel#labelCreatedByVal {qproperty-wordWrap:true;}
+
+/* One footer for Qt dialogs, including those opened from a properties tab.
+   80 pt of content plus 14 pt padding and a 1 pt border on each side.
+   Longer action names may expand without changing the height. */
+QDialog QDialogButtonBox {qproperty-centerButtons:false;}
+QDialog QDialogButtonBox > QPushButton {
+    background:#454548; color:#f3f3f5;
+    border:1px solid #555559; border-radius:7px; margin:0;
+    min-width:80px; padding:0 14px; min-height:26px;
+}
+QDialog QDialogButtonBox > QPushButton:hover:enabled {background:#515156;}
+QDialog QDialogButtonBox > QPushButton:pressed:enabled {background:#616166;}
+QDialog QDialogButtonBox > QPushButton:focus:enabled {border-color:#409cff;}
+QDialog QDialogButtonBox > QPushButton:default:enabled {
+    background:#0066db; border-color:#1675da; color:#fff;
+}
+QDialog QDialogButtonBox > QPushButton:default:focus:enabled {border-color:#409cff;}
+QDialog QDialogButtonBox > QPushButton:default:hover:enabled {background:#1479f0;}
+QDialog QDialogButtonBox > QPushButton:default:pressed:enabled {background:#0053b4;}
+QDialog QDialogButtonBox > QPushButton:disabled {
+    background:#3a3a3d; border-color:#49494c; color:#99999f;
+}
+
+/* Peer and tracker lists, single file / torrent name and tracker URL. */
+QDialog#PeersAdditionDialog QLabel, QDialog#AutoExpandableDialog QLabel,
+QDialog#TrackersAdditionDialog QLabel, QDialog#TrackerEntriesDialog QLabel {
+    font-size:13px; color:#eeeef1; background:transparent;
+}
+QDialog#PeersAdditionDialog QLabel#label,
+QDialog#TrackersAdditionDialog QLabel#label,
+QDialog#AutoExpandableDialog QLabel#textLabel {font-weight:600;}
+QDialog#TrackerEntriesDialog QLabel#label {
+    color:#cdcdcf; font-size:12px; qproperty-wordWrap:true;
+}
+QDialog#AutoExpandableDialog QLineEdit#textEdit,
+QDialog#TrackersAdditionDialog QLineEdit#lineEditListURL,
+QDialog#PeersAdditionDialog QTextEdit#textEditPeers,
+QDialog#TrackersAdditionDialog QTextEdit#textEditTrackersList,
+QDialog#TrackerEntriesDialog QPlainTextEdit#plainTextEdit {
+    background:#242426; color:#eeeeef; border:1px solid #49494c;
+    padding:3px 7px; border-radius:7px; margin:0;
+    selection-background-color:#0066d9; selection-color:white;
+}
+QDialog#PeersAdditionDialog QTextEdit#textEditPeers,
+QDialog#TrackersAdditionDialog QTextEdit#textEditTrackersList,
+QDialog#TrackerEntriesDialog QPlainTextEdit#plainTextEdit {min-height:80px;}
+QDialog#PeersAdditionDialog QTextEdit#textEditPeers {min-width:340px;}
+QDialog#TrackersAdditionDialog QTextEdit#textEditTrackersList {min-width:390px;}
+QDialog#AutoExpandableDialog QLineEdit#textEdit {min-height:20px; min-width:340px; margin-bottom:12px;}
+QDialog#TrackersAdditionDialog QLineEdit#lineEditListURL {min-height:20px;}
+QDialog#TrackersAdditionDialog QLabel#label_2 {qproperty-indent:0; padding-top:4px; color:#d8d8dc;}
+QDialog#AutoExpandableDialog QLineEdit#textEdit:focus,
+QDialog#TrackersAdditionDialog QLineEdit#lineEditListURL:focus,
+QDialog#PeersAdditionDialog QTextEdit#textEditPeers:focus,
+QDialog#TrackersAdditionDialog QTextEdit#textEditTrackersList:focus,
+QDialog#TrackerEntriesDialog QPlainTextEdit#plainTextEdit:focus {border-color:#409cff;}
+QDialog#TrackersAdditionDialog QPushButton#downloadButton {
+    background:#454548; border:1px solid #555559; border-radius:7px;
+    min-width:30px; min-height:26px; padding:0; margin-bottom:4px;
+    qproperty-icon:url(:/uitheme/download-list.svg); qproperty-iconSize:16px 16px;
+}
+QDialog#TrackersAdditionDialog QPushButton#downloadButton:hover:enabled {background:#515156;}
+QDialog#TrackersAdditionDialog QPushButton#downloadButton:pressed:enabled {background:#616166;}
+QDialog#TrackersAdditionDialog QPushButton#downloadButton:focus {border-color:#409cff;}
+QDialog#TrackersAdditionDialog QPushButton#downloadButton:disabled {background:#38383a; border-color:#434346;}
+
+/* Transfers sidebar. Keep the 4 lists (and the optional tracker status
+   section) inside a single inset surface. The splitter keeps its hit area. */
+QStackedWidget#qt_tabwidget_stackedwidget > QSplitter::handle:horizontal {
+    background: #292929;
+    width: 7px;
+}
+TransferListFiltersWidget { background: #292929; }
+TransferListFiltersWidget > QScrollArea {
+    background: #303032; border: 1px solid #414144;
+    border-radius: 12px; padding: 4px;
+}
+TransferListFiltersWidget > QScrollArea > QWidget#qt_scrollarea_viewport,
+TransferListFiltersWidget > QScrollArea > QWidget > .QWidget,
+TransferListFiltersWidgetItem { background: #303032; border: none; }
+/* Keep the macOS overlay scroll bar clear of the row corners. */
+TransferListFiltersWidget > QScrollArea > QWidget#qt_scrollarea_vcontainer {background: transparent;}
+TransferListFiltersWidgetItem > QCheckBox:enabled {
+    text-transform: none;
+    color: #b3b3ba; font-size: 12px; font-weight: 600;
+    min-height: 22px; border: none; padding: 0 8px; spacing: 5px; margin-bottom: 4px;
+    background: transparent;
+}
+TransferListFiltersWidgetItem > QCheckBox::indicator { width: 13px; height: 13px; }
+TransferListFiltersWidgetItem > QCheckBox:enabled:hover,
+TransferListFiltersWidgetItem > QCheckBox:enabled:focus { color: #eeeeef; }
+TransferListFiltersWidgetItem > QListView,
+TransferListFiltersWidgetItem > QTreeView {
+    background: #303032; alternate-background-color: #303032;
+    color: #ebebee; font-size: 13px;
+    selection-color: #ffffff; selection-background-color: transparent;
+    /* macOS supplies 2 pt on the left and 9 on the right. */
+    border: none; padding: 0 2px 0 9px; outline: none;
+}
+TransferListFiltersWidgetItem > QListView::item,
+TransferListFiltersWidgetItem > QTreeView::item {
+    min-height: 26px; margin: 1px 0; padding: 0 3px; background: transparent;
+    border: none; border-radius: 7px;
+}
+TransferListFiltersWidgetItem > QListView::item:hover:!selected,
+TransferListFiltersWidgetItem > QTreeView::item:hover:!selected { background: #39393c; }
+TransferListFiltersWidgetItem > QListView::item:selected,
+TransferListFiltersWidgetItem > QTreeView::item:selected,
+TransferListFiltersWidgetItem > QTreeView::item:only-one:selected {
+    color: white; background: #464649; border-radius: 7px;
+}
+TransferListFiltersWidgetItem > QListView::item:selected:focus,
+TransferListFiltersWidgetItem > QTreeView::item:selected:focus {
+    background: #345372; color: white;
+}
+/* QTreeView paints the disclosure and the first column separately. */
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:selected {
+    margin: 1px -7px 1px 7px; background: #464649;
+}
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:selected:active {
+    background: #345372;
+}
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:hover:!selected {
+    margin: 1px -7px 1px 7px; background: #39393c;
+}
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-children:selected:open,
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-children:hover:open {
+    image: url(:/uitheme/chevron.svg); padding-right: 14px;
+}
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-children:selected:closed,
+TransferListFiltersWidgetItem > CategoryFilterWidget::branch:adjoins-item:has-children:hover:closed {
+    image: url(:/uitheme/next.svg); padding-right: 14px;
+}
