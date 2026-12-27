@@ -10,7 +10,7 @@ StatusBar > .QWidget > QPushButton:pressed:enabled { color:#14151b; }
 QHeaderView, QHeaderView::section {background:#ffffff;}
 PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover,
 QPushButton#selectNoneButton:hover {color:#17181b;}
-PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {color:white;}
+PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {color:#0057ae;}
 
 
 /* Use a quieter, tinted surface for navigation than for files. */
@@ -35,10 +35,9 @@ TransferListFiltersWidgetItem > QCheckBox::indicator:unchecked {image:url(:/uith
 
 
 /* A light system blue keeps status icons and the fixed Qt progress label
-   legible together. Menus and the active details tab keep their solid blue. */
+   legible together. Menus retain their solid blue selection. */
 QTreeView, QTableView {selection-background-color:#bcdcff; selection-color:#102743;}
 QTreeView::item:selected, QTableView::item:selected {color:#102743;}
-QProgressBar[visible="false"][value="-1"]::chunk:selected {background:#005fbf;}
 QMenu::right-arrow:selected {image:url(:/uitheme/next-selected.svg);}
 PeerListWidget {
     color:#252630; selection-color:#102743;
