@@ -1,0 +1,61 @@
+/* Light surfaces that share graphite tones in the base stylesheet. */
+QToolBar#toolBar QLineEdit, QToolBar#toolBar QComboBox,
+QWidget#pageContents QLineEdit { background:#ffffff; color:#202125; }
+QToolBar#toolBar QComboBox:hover {background:#f8f9fc;}
+QLineEdit, QPlainTextEdit, QTextEdit { selection-background-color:#0064d8; selection-color:white; }
+QLineEdit, QPlainTextEdit { placeholder-text-color:#71757e; }
+QDialog#AddNewTorrentDialog QWidget#layoutWidget LineEdit {background:#ffffff;}
+StatusBar > .QWidget > QPushButton:hover:enabled,
+StatusBar > .QWidget > QPushButton:pressed:enabled { color:#14151b; }
+QHeaderView, QHeaderView::section {background:#ffffff;}
+PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover,
+QPushButton#selectNoneButton:hover {color:#17181b;}
+PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {color:white;}
+
+
+/* Use a quieter, tinted surface for navigation than for files. */
+TransferListFiltersWidget > QScrollArea,
+TransferListFiltersWidget > QScrollArea > QWidget#qt_scrollarea_viewport,
+TransferListFiltersWidget > QScrollArea > QWidget > .QWidget,
+TransferListFiltersWidgetItem,
+TransferListFiltersWidgetItem > QListView,
+TransferListFiltersWidgetItem > QTreeView,
+QDialog#OptionsDialog QListWidget#tabSelection {
+    background:#f6f7fa; alternate-background-color:#f6f7fa;
+    selection-color:#1b2737;
+}
+TransferListFiltersWidgetItem > QListView::item:selected,
+TransferListFiltersWidgetItem > QTreeView::item:selected,
+TransferListFiltersWidgetItem > QTreeView::item:only-one:selected,
+QDialog#OptionsDialog QListWidget#tabSelection::item:selected {color:#19212e;}
+TransferListFiltersWidgetItem > QListView::item:selected:focus,
+TransferListFiltersWidgetItem > QTreeView::item:selected:focus {color:#112e55;}
+TransferListFiltersWidgetItem > QCheckBox::indicator:checked {image:url(:/uitheme/chevron.svg);}
+TransferListFiltersWidgetItem > QCheckBox::indicator:unchecked {image:url(:/uitheme/next.svg);}
+
+
+/* A light system blue keeps status icons and the fixed Qt progress label
+   legible together. Menus and the active details tab keep their solid blue. */
+QTreeView, QTableView {selection-background-color:#bcdcff; selection-color:#102743;}
+QTreeView::item:selected, QTableView::item:selected {color:#102743;}
+QProgressBar[visible="false"][value="-1"]::chunk:selected {background:#005fbf;}
+QMenu::right-arrow:selected {image:url(:/uitheme/next-selected.svg);}
+PeerListWidget {
+    color:#252630; selection-color:#102743;
+    font-family:"QBT Lunair Light Gauges", ".AppleSystemUIFont";
+}
+QToolTip {color:#202125; background:#fbfbfd; border:1px solid #c8cbd3; padding:4px 7px;}
+
+/* One antialiased edge instead of two coincident white curves. */
+QSplitter > TransferListWidget {border:none; padding:6px 9px;}
+QWidget#centralWidget > QTabWidget > QTabBar::tab:!selected {background:#ffffff;}
+QWidget#centralWidget > QTabWidget > QTabBar::tab:hover:!selected {background:#dfe1e6;}
+QWidget#SearchWidget > QComboBox,
+QWidget#SearchWidget > QPushButton#pluginsButton {background:#ffffff;}
+QWidget#SearchWidget > QComboBox:hover:enabled,
+QWidget#SearchWidget > QPushButton#pluginsButton:hover {background:#f8f9fc;}
+QWidget#SearchWidget QTabWidget#tabWidget::pane {background-color:#ffffff;}
+QWidget#SearchWidget QTabBar::tab:selected {background:#c9e1ff; color:#172f51;}
+QWidget#SearchWidget QStackedWidget#stackedPages {border:1px solid #d9dbe1; padding:5px;}
+QWidget#SearchJobWidget QAbstractSpinBox, QWidget#SearchJobWidget QComboBox,
+QWidget#SearchJobWidget > QLineEdit {background:#f7f8fa;}
