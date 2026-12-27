@@ -4,9 +4,9 @@ Light and dark themes for the **qBittorrent desktop app on macOS**. Both tested 
 
 [Русская инструкция](README.ru.md) · **[Download both for macOS ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-and-Dark-macOS.zip)** · [Light ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Light-macOS.zip) · [Dark ↓](https://github.com/skive/lunair-qbt-theme/releases/latest/download/Lunair-Dark-macOS.zip)
 
-Each ZIP includes the theme files, matching fonts and setup instructions in English and Russian.
+**Lunair 1.1** works with the official qBittorrent app. Transfer icons and slim progress bars show the torrent state. Blue means downloading, green means seeding or completed, and gray means a stopped download. An up arrow marks seeding torrents and a checkmark marks completed ones.
 
-Both themes give the transfer list and details pane separate rounded frames. Slim progress bars show whole percentages. Search tabs keep results separate, with filters for names, file sizes and seed counts.
+Upgrading from 1.0? Replace the `.qbtheme` files, enable both settings in [step 4](#install-on-macos) and restart qBittorrent. Keep your existing fonts.
 
 ## Lunair Light
 
@@ -56,14 +56,17 @@ Graphite panels and a dark sidebar frame the transfer list. Thin progress bars t
 
 1. Unzip your download. Keep the `.qbtheme` files in a permanent folder. qBittorrent reads the active file at startup.
 2. Open the `LunairNumerals` folder and install the `QBTLunair*.ttf` files in **Font Book**. Each single-theme ZIP contains three fonts. The combined ZIP contains four. If you already have Lunair Dark, add only `QBTLunairLightGauges.ttf` for Light.
-3. In qBittorrent, open **Settings → Behavior**. Set **Color scheme** as shown below, enable **Use custom UI Theme** and choose the matching file. Quit and reopen qBittorrent.
+3. In qBittorrent, open **Settings → Behavior**. Set **Color scheme** as shown below, enable **Use custom UI Theme** and choose the matching file.
+4. Under **Behavior**, enable **Use different text colors by torrent states** and **Make progress bars follow text colors**. Quit and reopen qBittorrent.
+
+Status colors apply to the transfer list. The General tab has a separate blue map of downloaded pieces. If every transfer bar is blue, check both options in step 4.
 
 | Color scheme | Theme | Peer progress font |
 | --- | --- | --- |
 | Light | [Lunair-Light.qbtheme](Lunair-Light.qbtheme) | QBTLunairLightGauges.ttf |
 | Dark | [Lunair-Dark.qbtheme](Lunair-Dark.qbtheme) | QBTLunairGauges.ttf |
 
-Both themes use `QBTLunairValues.ttf` and `QBTLunairActions.ttf`. To switch themes, repeat step 3. To restore the original appearance, disable the custom theme, select **System** for the color scheme and restart the app.
+Both themes use `QBTLunairValues.ttf` and `QBTLunairActions.ttf`. To switch themes, repeat step 3 and restart the app. To restore the original appearance, disable the custom theme, select **System** for the color scheme and restart the app.
 
 To show the Search tab, choose **View → Search Engine**.
 
@@ -89,7 +92,11 @@ python build_theme.py
 python LunairNumerals/build.py
 python LunairNumerals/actions.py
 python LunairNumerals/check.py
+python check_progress.py Light
+python check_progress.py Dark
 ```
+
+The progress checks render both themes in Qt and check the bar colors, row selection and absence of a dark outline. They save sample images to `build/checks/`.
 
 The theme compiler checks SVG syntax and resource references before replacing each theme file. The tests check the family names and stylesheet references for all four fonts. The numeric tests cover percentages from 0 to 100 in steps of 0.1 with both decimal separators.
 

@@ -40,6 +40,9 @@ def light_sources(dest):
     sheet = tint(SRC / "stylesheet.qss", palette["stylesheet"])
     # Do not keep a dependency on the dark COLR font in the light package.
     sheet = sheet.replace("QBT Lunair Gauges", "QBT Lunair Light Gauges")
+    # Light selection retains the per-torrent highlight on a pale background.
+    # Dark uses white to keep a selected bar visible on saturated blue.
+    sheet = re.sub(r'^QProgressBar\[visible="false"\]\[value="-1"\]::chunk:selected .*$', "", sheet, flags=re.M)
     sheet += "\n" + (LIGHT / "overrides.qss").read_text(encoding="utf-8")
     (dest / "stylesheet.qss").write_text(sheet, encoding="utf-8")
     for folder in (SRC, SRC / "icons"):
