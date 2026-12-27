@@ -228,10 +228,10 @@ PropertiesWidget > QPushButton { background:transparent; color:#cdcdcf; }
 PropertiesWidget > QPushButton:hover, QPushButton#selectAllButton:hover, QPushButton#selectNoneButton:hover { background:#565656; color:white; }
 /* PropTabBar::setCurrentIndex uses setDown(), including after mouse release. */
 PropertiesWidget > QPushButton:pressed, PropertiesWidget > QPushButton:checked {
-    background: #28476c;
-    color: #cce5ff; font-weight:600;
+    background: #0066db;
+    color: white; font-weight:600;
 }
-PropertiesWidget > QPushButton:pressed:hover { background: #28476c; color:#cce5ff; }
+PropertiesWidget > QPushButton:pressed:hover { background: #1275e8; }
 PropertiesWidget > QPushButton[text="Главное"], PropertiesWidget > QPushButton[text="General"] {margin-left:7px;}
 PropertiesWidget > QPushButton[text="Скорость"], PropertiesWidget > QPushButton[text="Speed"] {margin-right:7px;}
 
