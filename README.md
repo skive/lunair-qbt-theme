@@ -1,6 +1,6 @@
 # Lunair Dark
 
-A Finder-inspired dark theme for the **qBittorrent desktop app on macOS**. Tested with qBittorrent 5.2.3 and the Russian interface.
+A dark theme for the **qBittorrent desktop app on macOS**. Tested with qBittorrent 5.2.3 and the Russian interface.
 
 [Русская инструкция](README.ru.md) · [Theme file](Lunair-Dark.qbtheme) · [Companion fonts](FinderNumerals/)
 

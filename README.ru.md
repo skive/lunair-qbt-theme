@@ -1,6 +1,6 @@
 # Lunair Dark
 
-Тёмная тема в стиле Finder для настольного **qBittorrent на macOS**. Проверена на версии 5.2.3 с русским интерфейсом.
+Тёмная тема для настольного клиента **qBittorrent на macOS**. Проверена на версии 5.2.3 с русским интерфейсом.
 
 [English](README.md) · [Файл темы](Lunair-Dark.qbtheme) · [Шрифты](FinderNumerals/)
 
