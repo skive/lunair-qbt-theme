@@ -1,4 +1,4 @@
-"""Generate two OpenType numeral faces for Qt on macOS, based on Inter (SIL OFL)."""
+"""Generate OpenType numeral faces for Qt on macOS, based on Inter (SIL OFL)."""
 
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -20,9 +20,7 @@ def names(word):
     return [cset[ord(c)] for c in word]
 
 
-def build(bars):
-    # In the peer view the dynamic foreground is reserved for the filled rail.
-    # Supply a neutral text layer for numbers, peer names, hostnames and units.
+def build(bars, light=False):
     cmap = dict(cset)
     if bars:
         for code, glyph in src.getBestCmap().items():
@@ -36,6 +34,8 @@ def build(bars):
     version = "1.1" if bars else "1.0"
 
     family = "QBT Lunair " + ("Gauges" if bars else "Values")
+    if light:
+        family = "QBT Lunair Light Gauges"
     font = FontBuilder(unit, isTTF=True)
     glyphs = {g: src["glyf"][g] for g in order}
     metrics = {g: src["hmtx"][g] for g in order}
@@ -86,9 +86,10 @@ def build(bars):
         ]
     fea.append("} match;")
     if bars:
-        # Index 0xFFFF is the text brush, set by Qt for every selection change.
+        # Qt sets the foreground (0xFFFF) on selection. Dark uses that for
+        # the fill, Light for the text. Their fixed CPAL colors are different.
         for g in dict.fromkeys(cmap.values()):
-            if glyphs[g].numberOfContours:
+            if not light and glyphs[g].numberOfContours:
                 colors[g] = [(g, 1)]
         rail = 48
         advance = round((rail + 42) * em)
@@ -110,8 +111,8 @@ def build(bars):
                 p = TTGlyphPen(glyphs)
                 pill(p, rail * n / 100)
                 add(f"fill{n}", p, advance)
-                layers.append((f"fill{n}", 0xFFFF))
-            layers.append((text, 1))
+                layers.append((f"fill{n}", 1 if light else 0xFFFF))
+            layers.append((text, 0xFFFF if light else 1))
             colors[name] = layers
             p = TTGlyphPen(glyphs)
             compose(p, n, advance)
@@ -167,10 +168,15 @@ def build(bars):
     font.setupMaxp()
     if colors:
         font.setupCOLR(colors)
-        font.setupCPAL([[(1.0, 1.0, 1.0, 0.21), (0.94, 0.94, 0.95, 1.0)]])
+        if light:
+            font.setupCPAL([[(0.18, 0.23, 0.33, 0.19), (0.0, 0.40, 0.84, 1.0)]])
+        else:
+            font.setupCPAL([[(1.0, 1.0, 1.0, 0.21), (0.94, 0.94, 0.95, 1.0)]])
     addOpenTypeFeaturesFromString(font.font, "\n".join(fea))
     font.save(root / (family.replace(" ", "") + ".ttf"))
 
 
-for b in (True, False):
-    build(b)
+if __name__ == "__main__":
+    build(True)
+    build(False)
+    build(True, light=True)

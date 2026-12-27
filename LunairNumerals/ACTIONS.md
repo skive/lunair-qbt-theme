@@ -1,4 +1,4 @@
-# Значки команд Lunair Dark
+# Значки команд Lunair
 
 qBittorrent 5.2.3 для macOS при запуске задаёт Qt::AA_DontShowIconsInMenus.
 Шрифт QBT Lunair Actions 1.1 добавляет к русским подписям команд символы темы.
@@ -19,7 +19,7 @@ qBittorrent 5.2.3 для macOS при запуске задаёт Qt::AA_DontSho
 
 ## Установка и сборка
 
-Вместе с двумя числовыми шрифтами из этой папки установите QBTLunairActions.ttf
+Вместе с числовыми шрифтами выбранной темы установите QBTLunairActions.ttf
 в пользовательскую папку Library/Fonts. Обновляйте файл и dark/stylesheet.qss
 вместе, затем перезапустите qBittorrent. Для сборки запустите
 `python3 actions.py` с установленными fonttools и PySide6-Essentials.

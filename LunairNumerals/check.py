@@ -16,12 +16,13 @@ def check_names(face):
             records = [r.toUnicode() for r in table.names if r.nameID == name_id]
             assert records and all(n == expected for n in records), (name_id, records)
         assert table.getDebugName(3).startswith(family + " ")
-    assert ('"' + family + '"') in (root.parent / "dark" / "stylesheet.qss").read_text(encoding="utf-8")
+    sheet = "light/overrides.qss" if face == "Light Gauges" else "dark/stylesheet.qss"
+    assert f'"{family}"' in (root.parent / sheet).read_text(encoding="utf-8")
     print(family, "OK")
 
 
 def check(face):
-    path = root / ("QBTLunair" + face + ".ttf")
+    path = root / ("QBTLunair" + face.replace(" ", "") + ".ttf")
     shape_font = hb.Font(hb.Face(path.read_bytes()))
     tt = TTFont(path)
 
@@ -63,24 +64,25 @@ def check(face):
             "1.2.3.4%",
         ]:
             assert glyphs(text) == glyphs(text, False), (text, glyphs(text))
-    if face == "Gauges":
+    if face.endswith("Gauges"):
         layers = tt["COLR"].ColorLayers
         assert sum(g.startswith("gauge") for g in layers) == 101
         for n in range(101):
             names = [layer.name for layer in layers["gauge" + str(n)]]
-            assert names == ["rail"] + (["fill" + str(n)] if n else []) + [
-                "label" + str(n)
-            ]
+            assert names == ["rail"] + ([f"fill{n}"] if n else []) + [f"label{n}"]
             palette = [l.colorID for l in layers[f"gauge{n}"]]
-            assert palette == ([0, 0xFFFF, 1] if n else [0, 1])
+            if face == "Light Gauges":
+                assert palette == ([0, 1, 0xFFFF] if n else [0, 0xFFFF])
+            else:
+                assert palette == ([0, 0xFFFF, 1] if n else [0, 1])
             if n:
                 w = tt["glyf"]["fill" + str(n)].xMax
                 assert abs(w - n * tt["glyf"]["rail"].xMax / 100) <= 1
     print(face, "OK")
 
 
-for face in ("Values", "Gauges", "Actions"):
+for face in ("Values", "Gauges", "Light Gauges", "Actions"):
     check_names(face)
 
-for face in ("Values", "Gauges"):
+for face in ("Values", "Gauges", "Light Gauges"):
     check(face)
